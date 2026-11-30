@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{
+  --bg:#f8f3e8; --paper:#fffdf8; --ink:#2a2520; --muted:#6b6358; --line:#e3d9c6;
+  --red:#8c2f1f; --gold:#a97c1f; --blue:#2f4f6f; --soft:#f1e8d4; --ok:#2f6b3a; --bad:#a3321f; --warn:#8a5a00;
+  --shadow:0 6px 24px rgba(60,40,10,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1915; --paper:#26221c; --ink:#efe8da; --muted:#b4aa97; --line:#3b352b;
+    --red:#e08a76; --gold:#d9a846; --blue:#8fb2d6; --soft:#2f2a21; --ok:#7cc48a; --bad:#f09a86; --warn:#e0b25a;
+    --shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --paper:#26221c; --ink:#efe8da; --muted:#b4aa97; --line:#3b352b;
+  --red:#e08a76; --gold:#d9a846; --blue:#8fb2d6; --soft:#2f2a21; --ok:#7cc48a; --bad:#f09a86; --warn:#e0b25a;
+  --shadow:0 6px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.hero{padding:34px 0 8px}
+.hdrlinks{font:600 13px/1 system-ui,sans-serif;margin:0 0 14px}
+.hdrlinks a{color:var(--blue);text-decoration:none}.hdrlinks a:hover{text-decoration:underline}.hdrlinks span{color:var(--muted);padding:0 6px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:640px}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;padding:8px 16px}
+button,.btn{font:600 16px/1.1 system-ui,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--red)}
+button[aria-pressed="true"],button.on{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button[aria-pressed="true"],:root:not([data-theme="light"]) button.on{color:#1c1915}}
+:root[data-theme="dark"] button[aria-pressed="true"],:root[data-theme="dark"] button.on{color:#1c1915}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel[hidden]{display:none}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
+.filters{display:grid;gap:10px}
+.filters summary{cursor:pointer;font:600 16px system-ui,sans-serif;min-height:44px;display:flex;align-items:center;color:var(--blue)}
+.filters[open] summary{margin-bottom:4px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chiprow .lab{font:700 12px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:76px}
+.card{padding:22px 24px}
+.tags{font:600 12.5px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+.q{font-size:clamp(22px,3.6vw,30px);line-height:1.3;margin:0 0 14px;font-weight:600}
+.myth{margin:0 0 12px;padding:8px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper));border-radius:6px;font-size:17px}
+ol.opts{margin:0 0 14px;padding-left:1.4em;font-size:19px}
+.answer{margin:14px 0 0;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--ok) 14%,var(--paper));border:1.5px solid var(--ok)}
+.answer .big{font-size:23px;font-weight:700;margin:0 0 6px}
+.answer p{margin:6px 0 0;font-size:17.5px}
+.answer .book{color:var(--muted)}
+.answer a{color:var(--blue);font:600 15px system-ui,sans-serif}
+.marks{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.marks button{flex:1 1 140px;font-size:17px}
+.marks .got{border-color:var(--ok)}.marks .shaky{border-color:var(--warn)}.marks .missed{border-color:var(--bad)}
+.hint{font:500 14px/1.4 system-ui,sans-serif;color:var(--muted);margin:10px 0 0}
+.count{font:600 14px/1 system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.bar i{display:block;height:100%}.bar .g{background:var(--ok)}.bar .s{background:var(--warn)}.bar .m{background:var(--bad)}
+table.prog{width:100%;border-collapse:collapse;font:500 15.5px/1.35 system-ui,sans-serif}
+table.prog td,table.prog th{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+table.prog th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+.probe h3{margin:0 0 8px;font-size:21px}
+.probe details{margin:8px 0}.probe summary{cursor:pointer;font:600 15px system-ui,sans-serif;color:var(--blue);min-height:32px}
+.probe details p{margin:6px 0 0;font-size:17.5px}
+.credit{max-width:70ch;font-size:15px;color:var(--muted);line-height:1.55}.credit a{color:var(--blue)}
+footer{padding:12px 0 70px}
+@media print{nav.tabs{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="hdrlinks"><a id="homelink" href="#">All grades</a><span>/</span><a id="unitlink" href="#">{{UNIT_NAME}}</a></div>
+  <h1>{{UNIT_NAME}}: grown-up quiz page</h1>
+  <p class="sub">Read a question out loud. Let her answer in her own words. Then show the answer and mark how she did. Every question comes from her book, with the page.</p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <button type="button" id="tab-quiz" aria-pressed="true">Quiz cards</button>
+  <button type="button" id="tab-say" aria-pressed="false">Say it out loud</button>
+  <button type="button" id="tab-prog" aria-pressed="false">Progress</button>
+</div></nav>
+<main class="wrap">
+<section class="panel" id="p-quiz">
+  <details class="box filters" id="filters">
+    <summary>Choose what to ask (everything is on)</summary>
+    <div class="chiprow" style="margin-top:12px"><span class="lab">Chapters</span><span id="f-ch" class="chiprow"></span></div>
+    <div class="chiprow"><span class="lab">Cards</span><span id="f-type" class="chiprow"></span></div>
+    <div class="chiprow"><span class="lab">Sections</span><span id="f-sec" class="chiprow"></span><span class="hint" style="margin:0">(none picked = all)</span></div>
+    <div class="chiprow"><span class="lab">Options</span>
+      <button type="button" id="f-choices" aria-pressed="false">Show answer choices</button>
+      <button type="button" id="f-shuffle" aria-pressed="true">Shuffle</button>
+      <button type="button" id="f-missed" aria-pressed="false">Only my missed pile</button>
+      <button type="button" id="f-start" class="on">Start</button></div>
+  </details>
+  <p class="count" id="counter" aria-live="polite"></p>
+  <div class="box card" id="card" hidden></div>
+  <div class="box" id="done" hidden></div>
+  <p class="hint">Keys: space shows the answer. Then 1 = got it, 2 = shaky, 3 = missed.</p>
+</section>
+<section class="panel" id="p-say" hidden></section>
+<section class="panel" id="p-prog" hidden></section>
+</main>
+<div class="wrap"><footer><div class="box credit" id="credits">{{CREDITS}}</div></footer></div>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+const T = JSON.parse(document.getElementById('data').textContent);
+const $ = (s, r = document) => r.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KEY = 'teacher:' + T.unit + ':v1';
+let S = { res: {}, sessions: 0 };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.res) S = x; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const TYPES = { question: 'Questions', factfib: 'Fact or Fib', trap: 'Wait, is that true?', word: 'Words', official: 'Official test items' };
+const TYPE_LABEL = { question: 'Question', factfib: 'Fact or Fib', trap: 'Wait, is that true?', word: 'Word', official: 'Official test item' };
+$('#homelink').href = T.home; $('#unitlink').href = T.unitHref;
+const chOf = n => T.chapters.find(c => c.n === n);
+const href = (c, panel) => chOf(c).href + (panel ? '#p' + panel : '');
+
+/* ---------- tabs ---------- */
+const tabs = { quiz: ['#tab-quiz', '#p-quiz'], say: ['#tab-say', '#p-say'], prog: ['#tab-prog', '#p-prog'] };
+function showTab(k) { for (const [n, [b, p]] of Object.entries(tabs)) { $(b).setAttribute('aria-pressed', String(n === k)); $(p).hidden = n !== k; } if (k === 'prog') drawProgress(); }
+for (const k of Object.keys(tabs)) $(tabs[k][0]).onclick = () => showTab(k);
+
+/* ---------- filters ---------- */
+const F = { sec: new Set(), ch: new Set(T.chapters.map(c => c.n)), type: new Set(Object.keys(TYPES).filter(t => T.cards.some(c => c.type === t))), choices: false, shuffle: true, missed: false };
+function chips(host, items, set, onchange) { host.innerHTML = ''; items.forEach(([k, label]) => { const b = el('button', null, esc(label)); b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed', String(set.has(k))); b.onclick = () => { set.has(k) ? set.delete(k) : set.add(k); b.setAttribute('aria-pressed', String(set.has(k))); onchange(); }; host.appendChild(b); }); }
+function drawChChips() { chips($('#f-ch'), T.chapters.map(c => [c.n, T.word + ' ' + c.n]), F.ch, () => start()); }
+drawChChips();
+function drawSecChips() { const items = []; T.chapters.forEach(c => Object.entries(c.sections).forEach(([k, v]) => items.push([c.n + '|' + k, (T.chapters.length > 1 ? c.n + ' \u00b7 ' : '') + v]))); chips($('#f-sec'), items, F.sec, () => start()); }
+drawSecChips();
+function drawTypeChips() { chips($('#f-type'), Object.entries(TYPES).filter(([t]) => T.cards.some(c => c.type === t)), F.type, () => start()); }
+drawTypeChips();
+const toggle = (id, key) => { $(id).onclick = () => { F[key] = !F[key]; $(id).setAttribute('aria-pressed', String(F[key])); if (key === 'choices') draw(); else start(); }; };
+toggle('#f-choices', 'choices'); toggle('#f-shuffle', 'shuffle'); toggle('#f-missed', 'missed');
+$('#f-start').onclick = () => start();
+
+/* ---------- the deck ---------- */
+let deck = [], idx = 0, revealed = false, tally = { got: 0, shaky: 0, missed: 0 };
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function start() {
+  let d = T.cards.filter(c => F.ch.has(c.ch) && F.type.has(c.type) && (F.sec.size === 0 || F.sec.has(c.ch + '|' + c.sec)));
+  if (F.missed) d = d.filter(c => { const r = S.res[c.key]; return r && r.last !== 'got'; });
+  deck = F.shuffle ? shuffle(d) : d; idx = 0; revealed = false; tally = { got: 0, shaky: 0, missed: 0 }; draw();
+}
+function draw() {
+  const card = $('#card'), done = $('#done');
+  if (!deck.length) { card.hidden = true; done.hidden = false; $('#counter').textContent = ''; done.innerHTML = F.missed ? '<b>Nothing in the missed pile.</b> Every card you marked is a got it. Turn off &ldquo;Only my missed pile&rdquo; to practice everything.' : '<b>No cards match these filters.</b> Turn on at least one chapter and one kind of card.'; return; }
+  if (idx >= deck.length) { card.hidden = true; done.hidden = false; $('#counter').textContent = 'All ' + deck.length + ' cards done';
+    done.innerHTML = '<h3 style="margin:0 0 8px">Round finished</h3><p style="margin:0 0 10px">Got it: <b>' + tally.got + '</b> &middot; Shaky: <b>' + tally.shaky + '</b> &middot; Missed: <b>' + tally.missed + '</b></p>'
+      + '<button type="button" id="again">Go again</button> ' + ((tally.shaky + tally.missed) ? '<button type="button" id="redo" class="on">Practice the ones she missed (' + (tally.shaky + tally.missed) + ')</button>' : '');
+    $('#again').onclick = start; const r = $('#redo'); if (r) r.onclick = () => { F.missed = true; $('#f-missed').setAttribute('aria-pressed', 'true'); start(); }; return; }
+  const c = deck[idx]; done.hidden = true; card.hidden = false; card.dataset.key = c.key; card.dataset.type = c.type;
+  $('#counter').textContent = 'Card ' + (idx + 1) + ' of ' + deck.length;
+  const ch = chOf(c.ch), sec = ch.sections[c.sec] || '', last = S.res[c.key];
+  let h = '<p class="tags">' + esc(T.word + ' ' + c.ch + (sec ? ' · ' + sec : '') + ' · ' + TYPE_LABEL[c.type] + (c.ref ? ' · ' + c.ref : '') + (last ? ' · last time: ' + last.last : '')) + '</p>';
+  if (c.myth) h += '<p class="myth"><b>The wrong idea:</b> ' + esc(c.myth) + '</p>';
+  h += '<p class="q" id="qtext">' + esc(c.q) + '</p>';
+  if (F.choices && c.opts) h += '<ol class="opts" type="a">' + c.opts.map(o => '<li>' + esc(o) + '</li>').join('') + '</ol>';
+  if (!revealed) h += '<button type="button" id="show" class="on">Show answer</button>';
+  else {
+    h += '<div class="answer" id="answer"><p class="big">' + esc(c.answer) + '</p>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '')
+      + (c.evidence ? '<p class="book">The book' + (c.pg ? ' (p. ' + esc(c.pg) + ')' : '') + ': &ldquo;' + esc(c.evidence) + '&rdquo;</p>' : (c.pg ? '<p class="book">Teacher Guide / book page ' + esc(c.pg) + '</p>' : ''))
+      + (c.panel ? '<p><a href="' + esc(href(c.ch, c.panel)) + '" target="_blank" rel="noopener">Show her panel ' + esc(c.panel) + ' in the comic</a></p>' : '') + '</div>'
+      + '<div class="marks"><button type="button" class="got" data-r="got">1. Got it</button><button type="button" class="shaky" data-r="shaky">2. Shaky</button><button type="button" class="missed" data-r="missed">3. Missed</button></div>';
+  }
+  card.innerHTML = h;
+  const sb = $('#show'); if (sb) { sb.onclick = () => { revealed = true; draw(); const a = $('#answer'); if (a) a.scrollIntoView({ block: 'nearest' }); }; sb.focus({ preventScroll: true }); }
+  card.querySelectorAll('.marks button').forEach(b => b.onclick = () => mark(b.dataset.r));
+}
+function mark(r) {
+  const c = deck[idx]; if (!c || !revealed) return; const o = S.res[c.key] || { att: 0, miss: 0 };
+  S.res[c.key] = { last: r, att: o.att + 1, miss: o.miss + (r === 'missed' ? 1 : 0), t: Date.now() }; save(); tally[r]++; idx++; revealed = false; draw();
+  const ct = $('#counter'); if (ct) ct.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea') || e.metaKey || e.ctrlKey || e.altKey || $('#p-quiz').hidden) return;
+  if (e.key === ' ' && !revealed && !$('#card').hidden && e.target.tagName !== 'BUTTON') { e.preventDefault(); revealed = true; draw(); }
+  else if (revealed && '123'.includes(e.key) && e.key) mark(['got', 'shaky', 'missed'][+e.key - 1]);
+});
+
+/* ---------- say it out loud ---------- */
+function drawSay() {
+  const host = $('#p-say'); host.innerHTML = '<div class="box"><b>Say it out loud.</b> Ask the question. Let her explain in her own words. Open &ldquo;Listen for&rdquo; to check, and &ldquo;If she is stuck&rdquo; for what to show her.</div>';
+  if (!T.probes.length) { host.appendChild(el('p', null, 'No spoken questions yet.')); return; }
+  T.probes.forEach(p => {
+    const b = el('div', 'box probe'); b.dataset.key = p.key; const ch = chOf(p.ch);
+    b.innerHTML = '<p class="tags">' + esc(T.word + ' ' + p.ch + (ch.sections[p.sec] ? ' · ' + ch.sections[p.sec] : '')) + '</p><h3>' + esc(p.ask) + '</h3>'
+      + '<details><summary>Listen for</summary><p>' + esc(p.listenFor) + '</p><p class="book" style="color:var(--muted)">The book (p. ' + esc(p.pg) + '): &ldquo;' + esc(p.evidence) + '&rdquo;</p></details>'
+      + '<details><summary>A common slip</summary><p>' + esc(p.commonWrong) + '</p></details>'
+      + '<details><summary>If she is stuck</summary><p>' + esc(p.fix) + '</p><p><a href="' + esc(href(p.ch, p.panel)) + '" target="_blank" rel="noopener" style="color:var(--blue);font:600 15px system-ui">Open panel ' + esc(p.panel) + ' in the comic</a></p></details>';
+    host.appendChild(b);
+  });
+}
+
+/* ---------- progress ---------- */
+function drawProgress() {
+  const host = $('#p-prog'); const seen = T.cards.filter(c => S.res[c.key]); const cnt = k => T.cards.filter(c => (S.res[c.key] || {}).last === k).length;
+  let h = '<div class="box"><b>' + seen.length + ' of ' + T.cards.length + ' cards tried.</b> Got it: ' + cnt('got') + ' &middot; Shaky: ' + cnt('shaky') + ' &middot; Missed: ' + cnt('missed') + '. Results are saved in this browser only.</div>';
+  T.chapters.forEach(ch => {
+    const secs = Object.keys(ch.sections); const rows = secs.map(s => { const cs = T.cards.filter(c => c.ch === ch.n && c.sec === s); const g = cs.filter(c => (S.res[c.key] || {}).last === 'got').length, sh = cs.filter(c => (S.res[c.key] || {}).last === 'shaky').length, mi = cs.filter(c => (S.res[c.key] || {}).last === 'missed').length, n = cs.length || 1;
+      const tried = g + sh + mi; return { s, g, sh, mi, n: cs.length, tried, weak: tried ? (mi + .5 * sh) / tried : -1 }; });
+    h += '<div class="box"><h3 style="margin:0 0 8px">' + esc(T.word + ' ' + ch.n + ': ' + ch.title) + '</h3><table class="prog"><tr><th>Section</th><th>Cards</th><th>Progress</th><th></th></tr>'
+      + rows.map(r => '<tr><td>' + esc(ch.sections[r.s]) + '</td><td>' + r.tried + ' / ' + r.n + '</td><td><div class="bar" title="got ' + r.g + ', shaky ' + r.sh + ', missed ' + r.mi + '"><i class="g" style="width:' + (100 * r.g / Math.max(1, r.n)) + '%"></i><i class="s" style="width:' + (100 * r.sh / Math.max(1, r.n)) + '%"></i><i class="m" style="width:' + (100 * r.mi / Math.max(1, r.n)) + '%"></i></div></td><td><button type="button" class="prac" data-k="' + esc(ch.n + '|' + r.s) + '">Practice</button></td></tr>').join('') + '</table>';
+    const weak = rows.filter(r => r.weak > 0).sort((a, b) => b.weak - a.weak).slice(0, 3);
+    h += weak.length ? '<p style="margin:10px 0 0"><b>Practice next:</b> ' + weak.map(r => esc(ch.sections[r.s])).join('; ') + '</p>' : '<p class="hint">Nothing to practice yet. Try a few cards first.</p>';
+    h += '</div>';
+  });
+  const tough = T.cards.filter(c => (S.res[c.key] || {}).miss >= 2).slice(0, 8);
+  if (tough.length) h += '<div class="box"><b>Cards she misses again and again</b><ul style="margin:8px 0 0">' + tough.map(c => '<li>' + esc(c.q) + ' <span style="color:var(--muted)">(' + esc(T.word + ' ' + c.ch) + ', missed ' + S.res[c.key].miss + ' times)</span></li>').join('') + '</ul></div>';
+  h += '<p><button type="button" id="clear">Clear all saved results</button></p>';
+  host.innerHTML = h; host.querySelectorAll('button.prac').forEach(b => b.onclick = () => { F.sec = new Set([b.dataset.k]); F.ch = new Set(T.chapters.map(c => c.n)); F.type = new Set(Object.keys(TYPES).filter(t => T.cards.some(c => c.type === t))); F.missed = false;   // "Practice" means everything in that section, whatever was filtered before
+    $('#f-missed').setAttribute('aria-pressed', 'false'); drawChChips(); drawTypeChips(); drawSecChips(); showTab('quiz'); start(); });
+  const cb = $('#clear'); cb.onclick = () => { if (!cb.dataset.sure) { cb.dataset.sure = '1'; cb.textContent = 'Sure? Click again to clear'; setTimeout(() => { cb.dataset.sure = ''; cb.textContent = 'Clear all saved results'; }, 4000); return; } S = { res: {}, sessions: 0 }; save(); drawProgress(); start(); };
+}
+drawSay(); start();
+</script>
+</body>
+</html>

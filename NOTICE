@@ -1,0 +1,29 @@
+Third-party source material
+
+references/example-v2-data.js
+  Source: Core Knowledge History and Geography, Grade 4, Medieval Europe,
+  Student Reader, Chapter 5 (Charlemagne).
+  Copyright Core Knowledge Foundation, https://www.coreknowledge.org/.
+  License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  International, https://creativecommons.org/licenses/by-nc-sa/4.0/.
+  Changes: Reader passages are selected and arranged as an illustrated-lesson
+  data example, with adapted captions, dialogue, practice activities, and panel
+  references. The example is not the publisher's original edition.
+  This material is an adaptation of an original work of the Core Knowledge
+  Foundation. It has not been reviewed or approved by the Core Knowledge
+  Foundation.
+
+tools/tg_profiles/crusoe.py — LISTS and LIST1 data only
+  Source: Robinson Crusoe Teacher Guide, Kathy Sublette (2003), distributed by
+  Core Knowledge Foundation. Vocabulary lists and transcribed exercise answers
+  appear in the parser's LISTS and LIST1 constants; page references identify
+  their source in the file. These publisher-owned data are excluded from the
+  MIT license and retain their original publisher copyright. No Creative
+  Commons grant is asserted for Teacher Guide material. The surrounding parser
+  implementation is MIT.
+
+tests/fixtures/robinhood-list2.txt is synthetic test material written for this
+repository. It is not an excerpt or answer key from the Robin Hood Teacher Guide.
+
+Names of source books and publishers elsewhere identify parser formats and
+provenance. They do not imply publisher endorsement.

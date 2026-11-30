@@ -1,0 +1,6 @@
+# Plain-English words that may appear in captions, explanations and sample answers although the book never uses them.
+# Used by align.py unknown_words ONLY when unit.json has "alignCommonWords": true, and only by EXACT match (never as a prefix),
+# so adding "family" can not let "famine" through. Start from demonstrated false positives; add a word only after it blocked a correct sentence.
+maybe perhaps together very family idea ideas busy hard work works worked night tonight kept keep keeps wore wear dressed seemed seems
+shot shoot offered offer bought buy stopped stop really asked ask waited wait onto whether first second third made make makes speaks
+speak fought fight himself herself themselves rose rise sample answer answers mention mentioned

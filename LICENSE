@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 lesson-comic contributors
+
+Except for the third-party material identified in the NOTICE below and in the
+NOTICE file, permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+NOTICE: material excluded from the MIT license
+
+1. references/example-v2-data.js contains text adapted from Core Knowledge
+   History and Geography, Grade 4, Medieval Europe, Student Reader, Chapter 5.
+   That file remains licensed under Creative Commons Attribution-NonCommercial-
+   ShareAlike 4.0 International (CC BY-NC-SA 4.0):
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+   Copyright Core Knowledge Foundation. Attribution and details are in NOTICE.
+
+2. The publisher-owned vocabulary selections and transcribed answer-key data in
+   tools/tg_profiles/crusoe.py (LISTS and LIST1) come from the Robinson Crusoe
+   Teacher Guide by Kathy Sublette (2003), distributed by Core Knowledge
+   Foundation. Those data retain their original publisher copyright and are not
+   offered under MIT or the Reader's Creative Commons license. The parser code
+   itself is MIT. See NOTICE.
+
+Source books, Teacher Guides, chapter content, and illustrations supplied by users
+retain their own licenses; this MIT grant does not apply to them.

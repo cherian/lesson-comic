@@ -1,0 +1,17 @@
+{
+ "grade": __GRADE__, "subject": "__SUBJECT__", "unit": "FILL: unit title", "unitNumber": null,
+ "series": "FILL: series name", "publisher": "FILL",
+ "license": { "name": "FILL", "url": "FILL",
+   "noticeHtml": "FILL: the exact attribution and non-endorsement wording from the publisher's terms file, as HTML" },
+ "zip": "__ZIP__",
+ "pdfs": { "reader": "FILL: path inside the zip", "teacher": "FILL", "timeline": "FILL or delete", "terms": "FILL or delete" },
+ "sectionWord": "Chapter", "readerName": "Student Reader",
+ "readText": { "mode": "FILL: bbox (sidebars beside the text) or layout", "offset": "FILL: pdf page - printed page" },
+ "teacherGuide": { "profile": "FILL after find-sources.py: a tg_profiles/<name>.py (copy the closest one)", "citation": "FILL: Author, year" },
+ "qaEvidence": "required", "alignCommonWords": true,
+ "readingLevel": "Grade __GRADE__: short sentences, define every new word, warm teacher voice.",
+ "style": { "look": "FILL: e.g. serious graphic-novel illustration, rich muted earth tones, ink linework",
+            "era": "FILL for history (omit for science)", "bans": [],
+            "imageProvider": "codex", "refs": [] },
+ "chapters": [ { "n": 1, "title": "FILL", "slug": "ch01-fill", "status": "todo", "readerPages": null, "tgPages": null } ]
+}

@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{
+  --bg:#f8f3e8; --paper:#fffdf8; --ink:#2a2520; --muted:#6b6358; --line:#e3d9c6;
+  --red:#8c2f1f; --gold:#a97c1f; --gold-text:#835f15; --on-accent:#fff; --blue:#2f4f6f; --soft:#f1e8d4; --ok:#2f6b3a; --bad:#a3321f;
+  --shadow:0 6px 24px rgba(60,40,10,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1915; --paper:#26221c; --ink:#efe8da; --muted:#b4aa97; --line:#3b352b;
+    --red:#e08a76; --gold:#d9a846; --gold-text:#d9a846; --on-accent:#1c1915; --blue:#8fb2d6; --soft:#2f2a21; --ok:#7cc48a; --bad:#f09a86;
+    --shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --paper:#26221c; --ink:#efe8da; --muted:#b4aa97; --line:#3b352b;
+  --red:#e08a76; --gold:#d9a846; --gold-text:#d9a846; --on-accent:#1c1915; --blue:#8fb2d6; --soft:#2f2a21; --ok:#7cc48a; --bad:#f09a86;
+  --shadow:0 6px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:19px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.hero{padding:48px 0 22px;text-align:center}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:12px 0 10px;overflow-wrap:break-word}
+.sub{color:var(--muted);max-width:660px;margin:0 auto;font-size:19px}
+.bigq{margin:22px auto 0;max-width:700px;background:var(--paper);border:2px solid var(--gold);border-radius:14px;padding:14px 20px;font-size:20px}
+.bigq b{display:block;font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:6px}
+nav.here{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.here .rule{height:2px;background:var(--line)}
+nav.here .rule i{display:block;height:100%;width:0;background:var(--gold)}
+.hline{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;width:100%;min-height:48px;padding:6px 0;border:0;border-radius:0;background:none;color:var(--ink);font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+.hline:hover{border:0}
+.hline:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.hline .hsec{flex:1 1 14ch;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hline .hl{font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-right:10px}
+.hline .hnum,.hline .hstars,.hline .hmore{font:600 13.5px/1.2 system-ui,sans-serif;white-space:nowrap}
+.hline .hnum{color:var(--muted)}
+.hline .hstars{color:var(--gold-text)}
+.hline .hstars[hidden]{display:none}
+.hline .hmore{color:var(--red);letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.hline:hover .hmore{text-decoration-color:var(--red)}
+.hline .short{display:none}
+@media (max-width:560px){.hline .long{display:none}.hline .short{display:inline}.hline .badge{display:none}}
+h2.sect{font:700 13px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+section.panel{margin:0 0 34px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.phead{display:flex;gap:10px;align-items:center;padding:10px 16px;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
+.phead .num{background:var(--red);color:var(--on-accent);padding:6px 10px;border-radius:7px;letter-spacing:.06em}
+figure.art{margin:0;position:relative;container-type:inline-size;background:#201c16;aspect-ratio:16/9}
+figure.art img{display:block;width:100%;height:100%;object-fit:cover}
+.bub{position:absolute;box-sizing:border-box;background:#fff;color:#1d1a16;border:2px solid #1d1a16;border-radius:16px;padding:.45em .75em .5em;font:700 max(12.5px,1.62cqw)/1.28 "Comic Sans MS","Chalkboard SE","Marker Felt","Trebuchet MS",sans-serif;box-shadow:2px 3px 0 rgba(0,0,0,.35);z-index:2}
+.bub .who{display:block;font-size:max(11px,.7em);letter-spacing:.07em;text-transform:uppercase;color:#8c2f1f;margin-bottom:.12em}
+.bub::before,.bub::after{content:"";position:absolute;width:0;height:0;border:solid transparent}
+.bub.tail-bl::before{left:calc(var(--tx,12%) - 6px);bottom:-17px;border-width:16px 6px 0 14px;border-top-color:#1d1a16}
+.bub.tail-bl::after{left:calc(var(--tx,12%) - 3px);bottom:-12px;border-width:12px 4px 0 10px;border-top-color:#fff}
+.bub.tail-br::before{right:calc(var(--tx,12%) - 6px);bottom:-17px;border-width:16px 14px 0 6px;border-top-color:#1d1a16}
+.bub.tail-br::after{right:calc(var(--tx,12%) - 3px);bottom:-12px;border-width:12px 10px 0 4px;border-top-color:#fff}
+.bub.tail-tl::before{left:12%;top:-17px;border-width:0 6px 16px 14px;border-bottom-color:#1d1a16}
+.bub.tail-tl::after{left:calc(12% + 3px);top:-12px;border-width:0 4px 12px 10px;border-bottom-color:#fff}
+.bub.tail-tr::before{right:12%;top:-17px;border-width:0 14px 16px 6px;border-bottom-color:#1d1a16}
+.bub.tail-tr::after{right:calc(12% + 3px);top:-12px;border-width:0 10px 12px 4px;border-bottom-color:#fff}
+.bub.notail::before,.bub.notail::after{display:none}
+.bub.thought{border-radius:50% / 42%;padding:.7em 1.2em .75em;text-align:center;font-style:italic}
+.bub.thought::before{content:"";border:2px solid #1d1a16;background:#fff;border-radius:50%;width:.9em;height:.9em;left:16%;bottom:-.95em;box-shadow:none}
+.bub.thought::after{content:"";border:2px solid #1d1a16;background:#fff;border-radius:50%;width:.5em;height:.5em;left:11%;bottom:-1.6em}
+svg.mapov{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+svg.mapov .empire{fill:rgba(140,47,31,.28);stroke:#8c2f1f;stroke-width:.5;stroke-dasharray:1.6 .9}
+svg.mapov .pin circle{fill:#fff;stroke:#1d1a16;stroke-width:.45}
+svg.mapov .pin text{font:700 3px system-ui,sans-serif;fill:#1d1a16;text-anchor:middle;dominant-baseline:central}
+svg.mapov .pin.cap circle{fill:#f2c94c}
+.narr{margin:0;padding:14px max(20px,calc(100% - 62ch - 20px)) 14px 20px;background:#fff3c4;color:#2a2520;border-top:2px solid #1d1a16;font-size:18.5px;line-height:1.5}
+.narr b{color:#8c2f1f}
+.narr ol{margin:6px 0 0;padding-left:1.3em}
+.script{display:none;list-style:none;margin:0;padding:12px 16px;border-top:1px solid var(--line);background:var(--soft);font-size:17px}
+.script li{margin:0 0 8px}
+.script li:last-child{margin:0}
+.script .who{font:700 12px/1 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--red)}
+.body{padding:18px 22px 22px}
+.book{margin:0 0 12px;font-size:17.5px}
+.book .lab{font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:5px}
+.book q{quotes:"\201C" "\201D"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{background:var(--soft);border:1px solid var(--gold);border-radius:12px;padding:6px 14px;font-size:16px}
+.chip b{color:var(--red)}
+.star{border-top:1.5px solid var(--gold);padding:10px 0 0;margin-top:16px;font-size:17px}
+.star b.lab{display:block;font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);margin-bottom:5px}
+.legend{margin:0;padding:10px 20px 10px 40px;font-size:16.5px;background:var(--soft);border-top:1px solid var(--line)}
+.legend li{margin:2px 0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}
+.board a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.board img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.board span{display:block;padding:7px 9px 9px;font-size:15.5px;line-height:1.3}
+.board span b{display:block;color:var(--red);font:700 11px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);margin-bottom:22px}
+.box h3{margin:0 0 6px;font-size:23px}
+.box p.hint{margin:0 0 12px;color:var(--muted);font-size:17px}
+textarea.ans{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button,.btn{font:600 15px/1 system-ui,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 14px;border-radius:9px;cursor:pointer}
+button:hover{border-color:var(--red)}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+::placeholder{color:var(--muted);opacity:1}
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+.body p,.body li,.box p,.box li,.book{max-width:62ch}
+body .box.shortpath,body .box.credit{padding-right:max(24px,calc(100% - 62ch - 24px))}
+button.on{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.tf{border-top:1px solid var(--line);padding:12px 0}
+.tf:first-of-type{border-top:0}
+.tf p{margin:0 0 8px}
+.tf .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:16.5px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--paper));border:1px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 13%,var(--paper));border:1px solid var(--bad)}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q h4{margin:0 0 8px;font-size:18.5px}
+.q .opts{display:grid;gap:7px}
+.q .opts button{text-align:left;font:500 16.5px/1.35 system-ui,sans-serif;padding:10px 12px}
+.score{font:600 15px system-ui,sans-serif;color:var(--muted);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.card{perspective:800px;cursor:pointer;font-size:17px}
+.card .in{position:relative;display:grid;width:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}   /* both faces share one cell: the card grows to the taller face (large text) instead of clipping it */
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:relative;grid-area:1/1;min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word;backface-visibility:hidden;border:1.5px solid var(--gold);border-radius:12px;display:grid;place-items:center;padding:12px;text-align:center;background:var(--soft)}
+.card .f>*,.card .b>*{max-width:100%}   /* a word longer than the card (large text) breaks instead of spilling out */
+.card .f b{font-size:26px;color:var(--red)}
+.card .b{transform:rotateY(180deg);font-size:16px;line-height:1.35}
+.tl{display:flex;align-items:center;gap:16px;border:2px solid var(--gold);border-radius:14px;padding:14px 18px;background:var(--soft)}
+#timeline{container-type:inline-size}
+@container (max-width:240px){.tl{flex-wrap:wrap}.tl>:not(.yr){flex:1 1 100%}}   /* only when large text leaves no room: the text drops under the year */
+.tl .yr{font-size:38px;font-weight:700;color:var(--red);line-height:1}
+.credit{font-size:15px;color:var(--muted);line-height:1.55;overflow-wrap:break-word}
+.credit a{color:var(--blue)}
+footer{padding:20px 0 70px}
+@media (max-width:719px){
+  body{font-size:18px}
+  .bub{display:none}
+  .script{display:block}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .narr{font-size:17.5px}
+  .body{padding:16px 16px 20px}
+  .box{padding:16px}
+  svg.mapov .pin text{font-size:4.2px}
+}
+@media print{nav.here,dialog.toc{display:none}body{background:#fff}section.panel{break-inside:avoid;box-shadow:none}}
+
+/* ---- v2 standard (checkpoints, games, deep questions, stars) : new classes only ---- */
+.ptools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.hline .badge{padding:3px 9px;margin-left:10px;border:1.5px dashed var(--line);border-radius:999px;color:var(--muted)}
+.hline .badge.on{border:1.5px solid var(--gold);color:var(--gold-text);background:color-mix(in srgb,var(--gold) 14%,var(--paper));animation:pop .7s ease 1}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hline .badge.on{animation:none}}
+.tap{min-height:44px;min-width:44px}
+.plabel{font:700 12px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.box.shortpath{border:1.5px solid var(--blue);font-size:17px;padding:14px 18px}
+.gm .opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper));text-decoration:line-through}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opts.pics button.pic{padding:6px;text-align:left}
+.opts.pics img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin-bottom:6px}
+.opts.pics span{font:500 14px/1.3 system-ui,sans-serif}
+.box.cp{border:1.5px solid var(--gold)}
+.box.cp h3{font-size:19px}
+.rounds .round[hidden]{display:none}
+.gm-sec{border-top:1px solid var(--line);padding:16px 0}
+.gm-sec:first-of-type{border-top:0;padding-top:0}
+.gm-sec h4{margin:0 0 4px;font-size:19px}
+.gm-sec .note{color:var(--muted);font-size:16px;margin:0 0 10px}
+.pairs-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs-wrap button{display:block;width:100%;text-align:left;margin-bottom:8px;font:500 15.5px/1.35 system-ui,sans-serif;padding:10px 12px}
+.pairs-wrap button.sel{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.pairs-wrap button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper))}
+@media (max-width:560px){.pairs-wrap{grid-template-columns:1fr}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips2 button{font:500 15.5px/1.35 system-ui,sans-serif;padding:10px 12px}
+.chips2 button[disabled]{opacity:.35}
+ol.slots{margin:8px 0;padding-left:1.4em}
+ol.slots li{margin:4px 0;font-size:17px}
+.deep{border-top:1px solid var(--line);padding:14px 0;margin:0}
+.deep .lvl{font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.deep h4{margin:6px 0 8px;font-size:19.5px}
+.deep ul.prem{margin:0 0 10px;padding-left:1.2em;color:var(--muted);font-size:16.5px}
+#deep{container-type:inline-size}
+@container (max-width:240px){.deep{padding:10px 8px}.deep .fb{padding:8px 6px}.deep ul{padding-left:1.1em}}   /* only when large text leaves no room: give the answer list its width back */
+.deep .row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+
+/* ---- reading extras (opt-in: word-bank fill-ins, Q&A paragraphs, the grown-up view). Classes appear only when the data has fill / qa. ---- */
+.fbank{border-top:1px solid var(--line);padding:16px 0 4px}
+.fbank:first-of-type{border-top:0;padding-top:4px}
+.fbank h4{margin:0 0 6px;font-size:19px}
+.bankrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;padding:10px;border:1.5px dashed var(--line);border-radius:10px}
+.bankrow button{font:600 16px/1.2 system-ui,sans-serif;padding:10px 14px}
+.bankrow button[aria-pressed="true"]{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--paper))}
+.bankrow button.used{color:var(--muted);text-decoration:line-through}
+ol.fsents{margin:0;padding-left:1.3em}
+ol.fsents>li{margin:0 0 14px;font-size:17.5px;line-height:2.4;overflow-wrap:break-word}
+button.blank{font:600 16px/1.2 system-ui,sans-serif;min-width:96px;padding:8px 10px;vertical-align:middle;border-style:dashed;letter-spacing:.06em}
+button.blank.sel{border-color:var(--red);border-style:solid}
+button.blank.ok{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper));color:var(--ink);letter-spacing:0;opacity:1}
+ol.fsents .fb{line-height:1.5;font-size:16px;margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 14px;background:var(--paper)}
+.qa h4{margin:0 0 8px;font-size:19px;overflow-wrap:break-word}
+.qa .row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.qa .qmsg{color:var(--bad);margin:6px 0 0}
+.qa .qmodel p{margin:6px 0}
+.qa ul.qlook{list-style:none;margin:6px 0;padding:0}
+.qa ul.qlook label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+body.v2 .qa ul.qlook label{overflow-wrap:anywhere}
+.qa ul.qlook input{width:22px;height:22px;flex:none}
+details.qmore{margin:4px 0 0}
+details.qmore>summary{cursor:pointer;font:600 16px/1.3 system-ui,sans-serif;min-height:44px;display:flex;align-items:center}
+.savewarn{color:var(--bad);font-weight:600}
+.box.aside{border:1.5px solid var(--blue)}
+.box.aside h3{font-size:19px}
+.card .vsrc{display:block;margin-top:8px;font:500 12.5px/1.3 system-ui,sans-serif;color:var(--muted)}
+#guview h4{margin:16px 0 4px;font-size:18px}
+#guview .her{white-space:pre-wrap;border-left:4px solid var(--blue);padding:4px 10px;margin:4px 0}
+#guview .mod{border-left:4px solid var(--ok);padding:4px 10px;margin:4px 0;color:var(--muted)}
+#qa,#fill,#grownup{container-type:inline-size}
+@container (max-width:240px){.qa{padding:10px 8px}.bankrow{padding:6px}ol.fsents{padding-left:1em}button.blank{min-width:64px}}
+
+/* ---- science extras (opt-in: lab, try it, traps, quick path). Classes below appear only when the chapter's data asks for them. ---- */
+.quickrow{margin:16px auto 0;text-align:center}
+body.quick section.panel:not(.core){display:none}
+body.quick section.panel.peek{display:block}
+.box.tryit{border:1.5px solid var(--ok)}
+.box.tryit h3{font-size:21px}
+.box.tryit ol.steps{margin:0 0 12px;padding-left:1.3em}
+.box.tryit ol.steps li{margin:4px 0}
+.box.traps{border:1.5px solid var(--bad)}
+.box.lab{border:1.5px solid var(--blue)}
+.lab .modes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.lab svg.labsvg{display:block;width:100%;height:auto;aspect-ratio:800/320;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.lab [hidden]{display:none!important}
+.lab .sky{fill:color-mix(in srgb,#4fa8dc 12%,var(--paper))}
+.lab .water{fill:color-mix(in srgb,#4fa8dc 60%,var(--paper));stroke:none}
+.lab .wline{fill:none;stroke:#2f84b8;stroke-width:5;stroke-linejoin:round}
+.lab .guide{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 6}
+.lab .dim{stroke:var(--red);stroke-width:3.5;fill:none}
+.lab .dimhead{fill:var(--red)}
+.lab .dot{fill:var(--red);stroke:var(--paper);stroke-width:3}
+.lab .lbl{font:700 30px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
+.lab .lbl.red{fill:var(--red)}
+.lab .post{fill:var(--ink)}
+.lab .flash{fill:var(--gold)}
+.lt .ltbg{fill:color-mix(in srgb,#14202b 8%,var(--paper))}.lt .ltwave{fill:none;stroke:#e0a800;stroke-width:5;stroke-linejoin:round}.lt .ltlamp{fill:var(--ink)}.lt .ltbeam{fill:#f5c518}.lt .ltmat{stroke:var(--ink);stroke-width:3}.lt .ltwall{fill:#fff;stroke:var(--ink);stroke-width:3}.lt .ltshadow{fill:#14202b}
+.snd .sndbg{fill:var(--paper)}.sndline{fill:none;stroke:#d6247f;stroke-width:3;stroke-linejoin:round}.sndline.big{stroke-width:6}.sndbox{fill:#fff;stroke:var(--ink);stroke-width:2}
+.snd .sndbtns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.sndq{margin:10px 0 18px}.sndq .opts .tap svg.sndopt{display:block;width:240px;max-width:100%;height:auto}.sndq .sndplay{margin-bottom:6px}
+.lab .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 18px;margin:14px 0}
+.lab .controls label{display:block;font:600 15px system-ui,sans-serif}
+.lab .controls input[type=range]{display:block;width:100%;height:44px;margin:2px 0 0;accent-color:var(--blue)}
+.lab .counter{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0 12px;font:600 16px system-ui,sans-serif}
+.lab .counter output{font-size:26px;color:var(--red)}
+.lab .labsay{min-height:3.2em;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:17px}
+.lab .labsay p{margin:2px 0}
+.lab .labsay .pg{color:var(--muted);font-size:14px}
+.lab ul.tasks{margin:12px 0 0;padding-left:1.2em;color:var(--muted);font-size:16.5px}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.v2 button.on{color:#1c1915}}
+:root[data-theme="dark"] body.v2 button.on{color:#1c1915}
+@media (prefers-reduced-motion:reduce){body.v2 .card .in{transition:none}}
+.zoombtn{display:none;margin:0 0 12px}
+@media (max-width:719px){.zoombtn{display:inline-block}}
+dialog.zoom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:8px;border:0;background:#111;color:#fff}
+dialog.zoom::backdrop{background:#000}
+dialog.zoom .zoomscroll{overflow:auto;height:calc(100dvh - 76px);-webkit-overflow-scrolling:touch}
+dialog.zoom .zoomscroll img{display:block;width:max(900px,250vw);height:auto;background:#fff}
+dialog.zoom .zoomhint{font:500 14px system-ui,sans-serif;margin:0 0 8px;color:#ddd}
+.hdrlinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font:600 13px/1 system-ui,sans-serif;margin:-15.5px 0 -1.5px}
+.hdrlinks a{display:inline-block;padding:15.5px 4px;color:var(--blue);text-decoration:none}
+.hdrlinks a:hover{text-decoration:underline}
+.hdrlinks span{color:var(--muted);padding:0 4px}
+.hdrlinks .here{color:var(--ink)}
+
+.next{margin:26px 0 0;text-align:center;font-size:20px}
+.next a{display:inline-block;padding:10px 6px;color:var(--blue);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.next a:hover{text-decoration-color:var(--blue)}
+
+/* ---- Contents sheet (opened from the "you are here" line) ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog.toc{width:min(420px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.toc::backdrop{background:rgba(20,16,10,.45)}
+@media (max-width:719px){dialog.toc{width:100vw;border-left:0}}
+.toc .top{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .tpath{flex:1 0 100%;margin:0 0 -4px;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted)}
+.toc .tpath a{display:inline-block;min-height:0;padding:15.5px 4px;font:inherit;color:var(--blue);text-decoration:none}
+.toc .tpath a:first-child{padding-left:0}
+.toc .tpath a:hover{text-decoration:underline;background:none}
+.toc .tpath span{padding:0 2px}
+.toc h2{margin:0;font:700 13px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.toc .prog{margin:0;padding:12px 20px 4px;font:600 13.5px/1.35 system-ui,sans-serif;color:var(--gold-text)}
+.toc ol,.toc ul{list-style:none;margin:0;padding:0}
+.toc .tgrp{border-top:1px solid var(--line)}
+.toc .tgrp:first-child{border-top:0}
+.toc .tsec{display:grid;grid-template-columns:1.6em 1fr auto 1.3em 1em;gap:0 10px;align-items:baseline;width:100%;min-height:48px;padding:10px 20px;border:0;border-radius:0;background:none;color:var(--ink);font-family:inherit;font-size:18px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+.toc .tsec:hover,.toc a:hover{background:color-mix(in srgb,var(--gold) 10%,transparent);border:0}
+.toc .tsec .tsl{font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.toc .tsec .tr{font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.toc .tk{font:700 14px/1 system-ui,sans-serif;color:var(--ok)}
+.toc .tsec::after{content:"\25B8";font:12px/1 system-ui,sans-serif;color:var(--muted)}
+.toc .tsec[aria-expanded="true"]::after{content:"\25BE"}
+.toc .tsec[aria-current] .tn{font-weight:700}
+.toc .tsec[aria-current] .tsl{color:var(--red)}
+.toc ul.tpan{padding:0 0 10px}
+.toc a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px 20px;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.toc ul.tpan a{padding-left:44px}
+.toc a .n{flex:none;width:3.4em;text-align:right;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted)}
+.toc a .tk{margin-left:auto}
+.toc a[aria-current] .t{font-weight:700}
+.toc a[aria-current] .n{color:var(--red)}
+.toc a:focus-visible,.toc .tsec:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.toc .tlab{margin:0;padding:18px 20px 4px;border-top:1px solid var(--line);font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.toc .ttools{margin:0;padding:12px 20px 24px}
+</style>
+</head>
+<body data-reader="{{READER}}" data-ukey="{{UKEY}}">
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="hdrlinks" aria-label="Where this chapter is"><a href="{{HOME_HREF}}">My School</a><span aria-hidden="true">›</span><a href="{{SUBJ_HREF}}">{{SUBJECT}}</a><span aria-hidden="true">›</span><a href="{{UNIT_HREF}}">{{UNIT_NAME}}</a><span aria-hidden="true">›</span><span class="here" aria-current="page">{{EYEBROW}}</span></nav>
+    <h1>{{H1}}</h1>
+    <p class="sub" id="sub"></p>
+    <div class="bigq" id="bigqhead" hidden></div>
+  </div>
+</header>
+
+<nav class="here" aria-label="Where you are in this chapter"><div class="wrap"><button type="button" class="hline" id="here" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false"><span class="hsec" id="hsec"></span><span class="hnum" id="hnum"></span><span class="hstars" id="hstars" hidden></span><span class="hmore">Contents</span></button></div><div class="rule" aria-hidden="true"><i id="hrule"></i></div></nav>
+<dialog class="toc" id="toc" aria-labelledby="toc-h"></dialog>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap"><footer>
+  <div class="box credit" id="credits">{{CREDITS}}</div>
+  {{NEXT}}
+  <p class="credit" id="support" style="margin:22px 0 0;text-align:center">Grown-ups: every chapter is free. If this one helped, you can <a href="../../../../landing/index.html#support">buy me a coffee</a>.</p>
+</footer></div>
+
+<script src="data.js"></script>
+<!--MAPS-->
+<script>
+const L = window.LESSON, READER = document.body.dataset.reader || 'Reader';
+const SECTIONS = L.sections || {}, PANELS = L.panels || [], MAPS = L.maps || {}, VOCAB = L.vocab || {};
+const NUMWORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const numWord = n => NUMWORDS[n] || String(n);
+
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+const textEl = (t,c,text)=>{ const e=el(t,c); e.textContent=text; return e; };
+const main = $('#main');
+
+
+/* ===== v2 standard: progress, shared question views, games. Nothing here runs unless the data asks for it. ===== */
+const GAM = !!L.badge, SCI = !!(L.meta && L.meta.science);
+const SNDMAX = 0.15;                                                          // the loudest the page will ever play (gain 0..1)
+if(((L.meta||{}).standard||1)>=2) document.body.classList.add('v2');
+const KEY = 'lesson:' + (document.body.dataset.ukey || 'x') + ':v1:';
+const LS = { get(k){ try{ return localStorage.getItem(KEY+k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(KEY+k,v); }catch(e){} }, del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} } };
+const REC = {}, VIEWS = {}, BONUS = [];
+const MCI = ((L.mc && L.mc.items) || []).map((q,i)=>Object.assign({id:'mc-'+(i+1)}, q));
+const TFI = ((L.tf && L.tf.items) || []).map((t,i)=>{ const m=t[3]||{}; return {id:m.id||('tf-'+(i+1)), q:t[0], o:['True','False'], a:t[1]?0:1, why:t[2], sec:m.sec, tf:true}; });
+const TRI = (L.traps || []).map(t=>Object.assign({tr:true}, t));          // "Wait, is that true?" cards: graded like quiz questions
+const FBK = ((L.fill && L.fill.banks) || []);                                   // word-bank fill-ins: every blank is one graded item
+const FLI = []; FBK.forEach(bk=>bk.items.forEach(it=>it.a.forEach((w,k)=>FLI.push({id: it.a.length>1 ? it.id+'-'+(k+1) : it.id, w, item: it, bank: bk}))));
+const CORE = MCI.concat(TFI).concat(TRI).concat(FLI).map(x=>x.id);
+const locked = r => r.done && !r.open;
+function rec(id){ if(!REC[id]){ let r=null; if(GAM){ try{ r=JSON.parse(LS.get(id)); }catch(e){} } REC[id]=r||{done:false,mastered:false,att:0,open:true}; } return REC[id]; }
+function persist(id){ if(GAM) LS.set(id, JSON.stringify(REC[id])); }
+function sync(id){ (VIEWS[id]||[]).forEach(f=>f(rec(id))); bar(); }
+function lost(id){ const r=rec(id); r.att++; persist(id); }                     // one wrong attempt
+function win(id){ const r=rec(id); if(locked(r)) return; if(r.att===0) r.mastered=true; r.done=true; r.open=false; delete r.p; delete r.re; persist(id); sync(id); }
+function reopen(id){ const r=rec(id); r.att=0; r.open=true; r.re=true; delete r.p; persist(id); sync(id); }          // r.re: reopened for another try; survives a reload so the round and the replay button do not vanish
+const starsOf = id => { const r=rec(id); return r.mastered?2:(r.done?1:0); };
+function seed(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return ()=>{ h+=0x6D2B79F5; let t=Math.imul(h^h>>>15,1|h); t^=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffled(arr,id){ const a=arr.map((x,i)=>[x,i]); const r=seed(String(id)); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const shortAlt = s => { const t=(s||'').split(/(?<=[.!?])\s/)[0]; return t.length>110 ? t.slice(0,107)+'...' : t; };
+
+let legacyDone=false, badgeMem=false;
+function bar(){
+  const b=$('#hstars'); if(!GAM||!b) return; b.hidden=false;
+  const coreMax=(CORE.length||BONUS.length)*2; let core=0, bonus=0; CORE.forEach(id=>core+=starsOf(id)); BONUS.forEach(id=>bonus+=starsOf(id));
+  const total=Math.min(coreMax, core+bonus), need=Math.ceil(coreMax*0.8);
+  let earned=badgeMem || (coreMax>0 && total>=need) || LS.get('badge')==='1';
+  if(!legacyDone){ legacyDone=true; const prev=LS.get('bank'), bank=CORE.length;     // once per page load: progress saved on a SMALLER bank (or before banks were recorded) may carry its badge
+    let moved=true;
+    if(!earned && L.badgeLegacy && (prev===null || +prev<bank)){ const m=L.badgeLegacy.length*2; let c=0; L.badgeLegacy.forEach(id=>c+=starsOf(id)); earned=m>0 && Math.min(m,c+bonus)>=Math.ceil(m*0.8); if(earned){ LS.set('badge','1'); moved=LS.get('badge')==='1'; } }
+    if(moved) LS.set('bank',String(bank)); }                                  // record the bank only once the carried badge is safely stored
+  if(earned){ badgeMem=true; if(LS.get('badge')!=='1') LS.set('badge','1'); }   // once earned, adding questions never takes the badge away (Start over clears it)
+  const missed=CORE.concat(BONUS).filter(id=>{ const r=rec(id); return (r.done && !r.mastered) || (!r.done && (r.att>0 || r.re)); });   // corrected-late items AND ones answered wrong and left
+  b.innerHTML='<span class="stars" id="starcount" data-stars="'+total+'"><span class="long">Stars: '+total+' of '+coreMax+'</span><span class="short" aria-hidden="true">\u2605 '+total+'/'+coreMax+'</span></span><span class="badge'+(earned?' on':'')+'" id="badge" data-earned="'+earned+'">'+(earned?'Badge earned: '+L.badge.name:'Badge at '+need+' stars')+'</span>';
+  let pt=$('#ptools'); if(!pt){ pt=el('div','ptools'); pt.id='ptools'; const sp=$('.shortpath'), st=$('#study'); if(sp) sp.after(pt); else if(st) st.after(pt); else main.appendChild(pt); }
+  pt.innerHTML=(missed.length?'<button type="button" class="tap" id="replay">Try the ones I missed ('+missed.length+')</button>':'')+'<button type="button" class="tap" id="reset">Start over</button>';
+  const rp=$('#replay'); if(rp) rp.onclick=()=>missed.forEach(reopen);
+  const rs=$('#reset'); rs.onclick=()=>{ if(!rs.dataset.sure){ rs.dataset.sure='1'; rs.textContent='Sure? Click again'; setTimeout(()=>{ if(rs.isConnected){ rs.dataset.sure=''; rs.textContent='Start over'; } },4000); return; } resetAll(); };
+}
+function resetAll(){ const ids=CORE.concat(BONUS); ids.forEach(id=>{ LS.del(id); delete REC[id]; }); LS.del('badge'); badgeMem=false; if(!L.qa) (L.deep||[]).forEach(d=>LS.del('deep-'+d.id)); (L.tryIt||[]).forEach(t=>LS.del('try-'+t.id)); document.querySelectorAll((L.qa?'':'.deep textarea, ')+'.tryit textarea').forEach(t=>t.value='');   /* a page with Q&A promises Start over keeps written answers */ ids.forEach(sync); clearSeen(); bar(); }
+
+/* one view of a question (multiple choice, true/false, picture choice, choose-all). Several views of one id stay in sync. */
+function itemView(it, num){
+  const id=it.id, multi=Array.isArray(it.a), LET='abcdefgh', pic=it.o.some(x=>x&&typeof x==='object'&&x.panel);
+  const w=el('div','q gm'); w.dataset.id=id;
+  w.appendChild(el('h4',null,(num?num+'. ':'')+it.q+(multi?' <i style="font-weight:400;color:var(--muted)">(Choose all that apply.)</i>':'')+(it.src==='Unit test'?' <span style="font:600 11px system-ui;letter-spacing:.1em;color:var(--gold-text)">UNIT TEST</span>':'')));
+  const o=el('div','opts'+(pic?' pics':'')), fb=el('div','fb'); fb.hidden=true; const sel=new Set(), btns=[];
+  const order = it.tf ? it.o.map((x,i)=>[x,i]) : shuffled(it.o,id);
+  order.forEach(([opt,j],pos)=>{
+    let b;
+    if(opt instanceof Element){ b=el('button','tap'); b.appendChild(document.createTextNode(LET[pos]+') ')); b.appendChild(opt); }
+    else if(opt && typeof opt==='object' && opt.panel){ const P=PANELS[opt.panel-1]; b=el('button','tap pic'); b.setAttribute('aria-label',LET[pos]+') '+P.alt); const image=new Image(); image.src=P.img; image.alt=''; const label=textEl('span',null,LET[pos]+')'); label.setAttribute('aria-hidden','true'); b.append(image,label); }
+    else b=el('button','tap',it.tf?opt:(LET[pos]+') '+opt));
+    b.type='button'; b.dataset.i=j; if(multi) b.setAttribute('aria-pressed','false'); o.appendChild(b); btns.push(b);
+  });
+  const no = msg => { fb.hidden=false; fb.className='fb no'; fb.innerHTML='<b>Not quite. </b>'+msg; };
+  btns.forEach(b=>{ const j=+b.dataset.i; b.onclick=()=>{
+    if(locked(rec(id))) return;
+    if(!multi){ if(j===it.a){ b.classList.add('on'); win(id); } else { b.classList.add('bad'); b.disabled=true; lost(id); no('Look back at the comic and try again.'); bar(); } }
+    else { if(sel.has(j)){ sel.delete(j); b.classList.remove('on'); b.setAttribute('aria-pressed','false'); } else { sel.add(j); b.classList.add('on'); b.setAttribute('aria-pressed','true'); } }
+  }; });
+  w.appendChild(o);
+  if(multi){ const chk=el('button','tap chk','Check my answers'); chk.type='button'; chk.onclick=()=>{ if(locked(rec(id))||!sel.size) return; const ans=new Set(it.a); if(ans.size===sel.size&&[...ans].every(x=>sel.has(x))) win(id); else { lost(id); no('You need all the right answers and no others. Try again.'); bar(); } }; w.appendChild(chk); }
+  w.appendChild(fb);
+  const apply = r => {
+    const c=w.querySelector('.chk');
+    if(locked(r)){ const right=new Set(Array.isArray(it.a)?it.a:[it.a]); btns.forEach(b=>{ b.classList.toggle('on',right.has(+b.dataset.i)); b.classList.remove('bad'); b.disabled=true; }); fb.hidden=false; fb.className='fb ok'; fb.innerHTML='<b>Correct. </b>'+(it.why||''); w.classList.add('done'); if(c) c.hidden=true; }
+    else { w.classList.remove('done'); btns.forEach(b=>{ b.disabled=false; b.classList.remove('on','bad'); if(multi) b.setAttribute('aria-pressed','false'); }); sel.clear(); fb.hidden=true; if(c) c.hidden=false; }
+  };
+  (VIEWS[id]=VIEWS[id]||[]).push(apply); apply(rec(id)); return w;
+}
+/* matching game: pairs = [[left,right],...]; one record for the whole game; partly finished progress survives a reload */
+function pairsView(id, pairs, labels){
+  labels=labels||['Cards','Matches']; const w=el('div','gm'); w.dataset.id=id; const wrap=el('div','pairs-wrap'), L1=el('div'), R1=el('div'), fb=el('div','fb'); fb.hidden=true;
+  L1.appendChild(el('div','plabel',labels[0])); R1.appendChild(el('div','plabel',labels[1]));
+  let matched=new Set(), pick=null; const lb=[], rb=[];
+  pairs.forEach(([l],i)=>{ const b=el('button','tap',l); b.type='button'; b.dataset.l=i; lb.push(b); L1.appendChild(b); });
+  shuffled(pairs.map(p=>p[1]),id).forEach(([r,i])=>{ const b=el('button','tap',r); b.type='button'; b.dataset.r=i; rb.push(b); R1.appendChild(b); });
+  const save=()=>{ const r=rec(id); r.p=[...matched]; persist(id); };
+  lb.forEach(b=>b.onclick=()=>{ if(locked(rec(id))||b.classList.contains('ok')) return; lb.forEach(x=>x.classList.remove('sel')); pick=+b.dataset.l; b.classList.add('sel'); fb.hidden=true; });
+  rb.forEach(b=>b.onclick=()=>{ if(locked(rec(id))||b.classList.contains('ok')) return;
+    if(pick===null){ fb.hidden=false; fb.className='fb no'; fb.innerHTML='Tap one under &ldquo;'+labels[0]+'&rdquo; first.'; return; }
+    if(+b.dataset.r===pick){ b.classList.add('ok'); lb[pick].classList.remove('sel'); lb[pick].classList.add('ok'); matched.add(pick); pick=null; fb.hidden=true; save(); if(matched.size===pairs.length) win(id); }
+    else { lost(id); lb[pick].classList.remove('sel'); pick=null; fb.hidden=false; fb.className='fb no'; fb.innerHTML='<b>Not a match. </b>Try another one.'; bar(); } });
+  wrap.appendChild(L1); wrap.appendChild(R1); w.appendChild(wrap); w.appendChild(fb);
+  const apply = r => { lb.concat(rb).forEach(b=>b.classList.remove('ok','sel')); pick=null;
+    if(locked(r)){ lb.concat(rb).forEach(b=>b.classList.add('ok')); fb.hidden=false; fb.className='fb ok'; fb.innerHTML='<b>All matched.</b>'; }
+    else { matched=new Set(r.p||[]); matched.forEach(i=>{ lb[i].classList.add('ok'); rb.find(b=>+b.dataset.r===i).classList.add('ok'); }); fb.hidden=true; } };
+  (VIEWS[id]=VIEWS[id]||[]).push(apply); apply(rec(id)); return w;
+}
+/* ordering game: tap the events in the order they happened */
+function orderView(O){
+  const id='order-1', steps=O.steps, w=el('div','gm'); w.dataset.id=id; const chosen=[]; const chips=el('div','chips2'), slots=el('ol','slots'), fb=el('div','fb'), btns={}; fb.hidden=true;
+  const bar2=el('div','row2'); const undo=el('button','tap','Undo'); undo.type='button'; bar2.appendChild(undo);
+  const draw=()=>{ slots.innerHTML=chosen.map(i=>'<li>'+steps[i].text+'</li>').join(''); Object.keys(btns).forEach(i=>btns[i].disabled=chosen.includes(+i)); };
+  shuffled(steps,id).forEach(([s,i])=>{ const b=el('button','tap',s.text); b.type='button'; b.dataset.step=i; btns[i]=b; b.onclick=()=>{
+    if(locked(rec(id))) return; chosen.push(i); rec(id).p=chosen.slice(); persist(id); draw();
+    if(chosen.length===steps.length){ if(chosen.every((x,p)=>x===p)) win(id); else { lost(id); fb.hidden=false; fb.className='fb no'; fb.innerHTML='<b>Not quite. </b>Think about which came first and try again.'; chosen.length=0; rec(id).p=[]; persist(id); draw(); bar(); } } }; chips.appendChild(b); });
+  undo.onclick=()=>{ if(locked(rec(id))) return; chosen.pop(); rec(id).p=chosen.slice(); persist(id); draw(); };
+  w.appendChild(chips); w.appendChild(el('p','note','Your order, first to last:')); w.appendChild(slots); w.appendChild(bar2); w.appendChild(fb);
+  const apply = r => { if(locked(r)){ slots.innerHTML=steps.map(s=>'<li>'+s.text+(s.year?' <span style="color:var(--muted)">('+(s.yearText||s.year)+')</span>':'')+'</li>').join(''); Object.values(btns).forEach(b=>b.disabled=true); undo.hidden=true; fb.hidden=false; fb.className='fb ok'; fb.innerHTML='<b>Correct order.</b>'; }
+    else { chosen.length=0; (r.p||[]).forEach(x=>chosen.push(x)); draw(); undo.hidden=false; fb.hidden=true; } };
+  (VIEWS[id]=VIEWS[id]||[]).push(apply); apply(rec(id)); return w;
+}
+function addCheckpoint(sec){
+  const items = MCI.concat(TFI).filter(x=>x.sec===sec); if(!items.length) return;
+  const box=el('div','box cp'); box.id='cp-'+sec; box.innerHTML='<h3>Quick check: '+(SECTIONS[sec]||'')+'</h3><p class="hint">'+items.length+' quick questions. Wrong answers are fine. Look back and try again.</p>';
+  items.forEach((it,i)=>box.appendChild(itemView(it,i+1))); main.appendChild(box);
+}
+
+/* ===== science extras: nothing here runs unless the data has lab / tryIt / traps / panels with core:true ===== */
+function tryItBox(t){
+  const b=el('div','box tryit'); b.id='try-'+t.id;
+  b.innerHTML='<h3>Try it yourself: '+t.title+'</h3><ol class="steps">'+t.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
+    +'<textarea class="ans" aria-label="What did you notice?" placeholder="What did you notice? Write it, or say it out loud."></textarea>'
+    +'<p style="margin:10px 0 0"><button type="button" class="tap tcheck">Check with the book</button></p>'
+    +'<div class="fb ok tlook" hidden><b>What to notice:</b> '+t.look+'<br><b>The book says:</b> &ldquo;'+t.evidence+'&rdquo; (p. '+t.pg+')</div>';
+  const ta=b.querySelector('textarea'); const sv=LS.get('try-'+t.id); if(GAM&&sv) ta.value=sv; ta.oninput=()=>{ if(GAM) LS.set('try-'+t.id, ta.value); };
+  b.querySelector('.tcheck').onclick=()=>{ const f=b.querySelector('.tlook'); f.hidden=!f.hidden; };
+  return b;
+}
+/* Wave lab. type "water": look at the parts, or watch it move and count crests at a post (wavelength is locked while counting,
+   because "more crests in the same time = faster" is only true when the wavelength stays the same). Exposes window.LAB for the tests. */
+function labBox(C){
+  if(C.type==='sound') return soundLab(C);
+  if(C.type==='light') return lightLab(C);
+  const NS='http://www.w3.org/2000/svg', Wd=800, Ht=320, BASE=170, X0=110, XP=720, says=C.says||[];
+  const st={mode:'look', h:50, wl:50, v:50, u:0, count:0, counting:false, left:0, raf:0, last:0};
+  const amp=()=>12+st.h/100*78, lam=()=>130+st.wl/100*470, spd=()=>30+st.v/100*210;
+  const box=el('div','box lab'); box.id='lab';
+  box.innerHTML='<h3>'+(C.title||'Wave lab')+'</h3><p class="hint">'+(C.intro||'')+'</p>'
+    +'<div class="modes" role="group" aria-label="Lab mode"><button type="button" class="tap on" data-mode="look" aria-pressed="true">Look at the parts</button><button type="button" class="tap" data-mode="move" aria-pressed="false">Watch it move</button></div>'
+    +'<svg class="labsvg" viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="A water wave that you can change"></svg>'
+    +'<div class="controls"><label>Wave height<input type="range" id="lab-h" min="0" max="100" value="50"></label>'
+    +'<label id="lab-wl-row">Wavelength<input type="range" id="lab-wl" min="0" max="100" value="50"></label>'
+    +'<label id="lab-v-row" hidden>Wave speed<input type="range" id="lab-v" min="0" max="100" value="50"></label></div>'
+    +'<div class="counter" id="lab-counter" hidden><span>Crests that passed the post: <output id="lab-count">0</output></span><span id="lab-time" aria-live="polite"></span><button type="button" class="tap" id="lab-start">Start a 10 second count</button></div>'
+    +'<div class="labsay" id="lab-say" aria-live="polite"></div>'
+    +(C.tasks&&C.tasks.length?'<ul class="tasks">'+C.tasks.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
+  const svg=box.querySelector('svg'), $b=s=>box.querySelector(s);
+  const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; };
+  const y=(x,ph)=>BASE-amp()*Math.cos(2*Math.PI*(x-X0-ph)/lam());
+  const linePts=ph=>{ let d=''; for(let x=0;x<=Wd;x+=4) d+=(x?'L':'M')+x+','+y(x,ph).toFixed(1); return d; };
+  function arrowH(x1,x2,yy){ const g=mk('g',{}); g.appendChild(mk('line',{x1:x1,y1:yy,x2:x2,y2:yy,class:'dim'})); g.appendChild(mk('path',{d:'M'+x1+','+yy+'l10,-6v12z',class:'dimhead'})); g.appendChild(mk('path',{d:'M'+x2+','+yy+'l-10,-6v12z',class:'dimhead'})); return g; }
+  function arrowV(xx,y1,y2){ const g=mk('g',{}); g.appendChild(mk('line',{x1:xx,y1:y1,x2:xx,y2:y2,class:'dim'})); g.appendChild(mk('path',{d:'M'+xx+','+y1+'l-6,10h12z',class:'dimhead'})); g.appendChild(mk('path',{d:'M'+xx+','+y2+'l-6,-10h12z',class:'dimhead'})); return g; }
+  function draw(){
+    svg.innerHTML=''; const ph = st.mode==='move' ? st.u*lam()+(XP-X0) : 0;
+    svg.appendChild(mk('rect',{x:0,y:0,width:Wd,height:Ht,class:'sky'}));
+    svg.appendChild(mk('path',{d:linePts(ph)+'L'+Wd+','+Ht+'L0,'+Ht+'Z',class:'water'}));
+    svg.appendChild(mk('path',{d:linePts(ph),class:'wline'}));
+    const A=amp(), L2=lam();
+    if(st.mode==='look'){
+      const cy=BASE-A, ty=BASE+A, tx=X0+L2/2, c2=X0+L2;
+      svg.appendChild(mk('line',{x1:0,y1:cy,x2:Wd,y2:cy,class:'guide'})); svg.appendChild(mk('line',{x1:0,y1:ty,x2:Wd,y2:ty,class:'guide'}));
+      svg.appendChild(mk('circle',{cx:X0,cy:cy,r:7,class:'dot'})); svg.appendChild(mk('text',{x:X0-16,y:cy-10,class:'lbl red','text-anchor':'end'},'crest'));
+      svg.appendChild(mk('circle',{cx:tx,cy:ty,r:7,class:'dot'})); svg.appendChild(mk('text',{x:tx,y:ty+40,class:'lbl red','text-anchor':'middle'},'trough'));
+      svg.appendChild(mk('circle',{cx:c2,cy:cy,r:7,class:'dot'}));
+      svg.appendChild(arrowH(X0,c2,cy-40)); svg.appendChild(mk('text',{x:(X0+c2)/2,y:cy-52,class:'lbl','text-anchor':'middle'},'wavelength'));
+      svg.appendChild(arrowV(776,cy,ty)); svg.appendChild(mk('text',{x:762,y:BASE+10,class:'lbl','text-anchor':'end'},'wave height'));
+    } else {
+      svg.appendChild(mk('rect',{x:XP-4,y:44,width:8,height:246,class:'post'})); svg.appendChild(mk('text',{x:XP-14,y:40,class:'lbl','text-anchor':'end'},'post'));
+      const sh=((ph%L2)+L2)%L2; for(let k=-1;k<9;k++){ const cx=X0+sh+k*L2; if(cx>=0&&cx<=Wd) svg.appendChild(mk('circle',{cx:cx,cy:BASE-A,r:6,class:Math.abs(cx-XP)<10?'flash':'dot'})); }
+    }
+    svg.setAttribute('data-mode',st.mode); svg.setAttribute('data-height',String(Math.round(2*A))); svg.setAttribute('data-wavelength',String(Math.round(L2)));
+    svg.setAttribute('data-crests',String(Math.floor((Wd-X0)/L2)+1)); svg.setAttribute('data-speed',String(Math.round(spd())));
+    svg.setAttribute('aria-label', st.mode==='look' ? 'A water wave with its crest, trough, wavelength and wave height labeled' : 'A water wave moving toward a post');
+  }
+  function say(){
+    const hi=st.h>=70, lo=st.h<=30, lg=st.wl>=70, sh=st.wl<=30, fa=st.v>=70, sl=st.v<=30, w=id=>says.find(s=>s.when===id), out=[];
+    if(st.mode==='look'){ const ts=hi&&sh&&w('tall-short'); if(ts) out.push(ts); else { if(hi&&w('height-high')) out.push(w('height-high')); if(lo&&w('height-low')) out.push(w('height-low')); if(sh&&w('wl-short')) out.push(w('wl-short')); } if(lg&&w('wl-long')) out.push(w('wl-long')); }
+    else { if(fa&&w('speed-fast')) out.push(w('speed-fast')); if(sl&&w('speed-slow')) out.push(w('speed-slow')); }
+    const P=C.prompts||{}; $b('#lab-say').innerHTML = out.length ? out.map(s=>'<p>'+s.text+' <span class="pg">(p. '+s.pg+')</span></p>').join('') : '<p>'+(P[st.mode]||'')+'</p>';
+    $b('#lab-say').setAttribute('data-says', out.map(s=>s.when).join(','));
+  }
+  function move(d){ const u0=st.u; st.u+=spd()*d/lam(); return Math.floor(st.u)-Math.floor(u0); }
+  function advance(dt){ if(!st.counting) return move(dt);
+    const use=Math.min(dt,st.left), c=move(use); st.count+=c; st.left-=use; if(st.left<=1e-9){ st.counting=false; st.left=0; st.fin=true; }
+    if(dt>use) move(dt-use);            // the rest of this frame still moves the wave, but its crests are not part of the ten seconds
+    return c; }
+  function readout(){ $b('#lab-count').textContent=st.count; $b('#lab-time').textContent = st.counting ? Math.ceil(st.left)+' s left' : (st.fin ? 'Done: '+st.count+(st.count===1?' crest':' crests')+' in 10 seconds' : ''); $b('#lab-start').disabled=st.counting; }
+  function frame(t){ if(st.mode!=='move'){ st.raf=0; return; } let dt=(t-st.last)/1000||0; st.last=t; if(dt>1) dt=0;   // a gap over a second means the tab was asleep: do not count it
+    const n=Math.max(1,Math.ceil(dt/.05)); for(let i=0;i<n;i++) advance(dt/n); draw(); readout(); st.raf=requestAnimationFrame(frame); }
+  function setMode(m){ st.mode=m; box.querySelectorAll('.modes button').forEach(b=>{ const on=b.dataset.mode===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+    $b('#lab-v-row').hidden = m!=='move'; $b('#lab-counter').hidden = m!=='move'; const wl=$b('#lab-wl'); wl.disabled = m==='move'; $b('#lab-wl-row').firstChild.textContent = m==='move' ? 'Wavelength (the same for a fair test)' : 'Wavelength';
+    if(m==='move'){ st.last=performance.now(); if(!st.raf) st.raf=requestAnimationFrame(frame); } else { st.counting=false; st.count=0; st.left=0; st.fin=false; readout(); }
+    draw(); say(); }
+  box.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  [['#lab-h','h'],['#lab-wl','wl'],['#lab-v','v']].forEach(([sel,k2])=>{ $b(sel).oninput=e=>{ st[k2]=+e.target.value; draw(); say(); }; });
+  $b('#lab-start').onclick=()=>{ st.count=0; st.left=10; st.counting=true; st.fin=false; readout(); };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) st.last=0; });
+  window.LAB={ state:st, advance, set(o){ Object.assign(st,o); $b('#lab-h').value=st.h; $b('#lab-wl').value=st.wl; $b('#lab-v').value=st.v; draw(); say(); }, setMode,
+    simulate(sec){ st.count=0; st.left=sec; st.counting=true; st.fin=false; let c=0; for(let i=0,n=Math.round(sec*60);i<n;i++) c+=advance(1/60); st.counting=false; st.fin=true; readout(); draw(); return c; } };
+  draw(); say(); return box;
+}
+/* Sound: ONE shared voice (a sine tone) for the sound lab and the "match the sound" game. Nothing is created until a tap
+   (browsers require it); the volume is capped at SND.MAXG, starts low, stops by itself after a few seconds, and stops when the page is hidden. */
+const SND=(function(){ let ctx=null, osc=null, gain=null, timer=0, made=0, on=false, f0=0, g0=0, owner=null, live=0;
+  function stop(){ if(timer){ clearTimeout(timer); timer=0; } if(osc){ try{ gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0,ctx.currentTime); osc.stop(); osc.disconnect(); gain.disconnect(); }catch(e){} osc=null; gain=null; live--; } on=false; owner=null; }   // silent at once: a new tap can never overlap the old tone
+  function cap(g){ return Math.max(0,Math.min(SNDMAX,g)); }
+  function play(f,g,secs,who){ if(osc && owner!==(who||null)) stop();     // a different player (lab or a game question) starts its own tone
+    try{ if(!ctx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC();
+        document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); }); window.addEventListener('pagehide',stop); }
+      if(ctx.state==='suspended') ctx.resume(); }catch(e){ return false; }
+    if(!osc){ osc=ctx.createOscillator(); gain=ctx.createGain(); osc.type='sine'; gain.gain.value=0; osc.connect(gain); gain.connect(ctx.destination); osc.start(); made++; live++; }
+    owner=who||null;
+    f0=f; g0=cap(g); osc.frequency.setTargetAtTime(f0,ctx.currentTime,.01); gain.gain.setTargetAtTime(g0,ctx.currentTime,.02); on=true;
+    if(timer) clearTimeout(timer); timer=setTimeout(stop,(secs||2.5)*1000); return true; }
+  function update(f,g,who){ if(osc && owner===(who||null)){ f0=f; g0=cap(g); osc.frequency.setTargetAtTime(f0,ctx.currentTime,.01); gain.gain.setTargetAtTime(g0,ctx.currentTime,.02); } }
+  return { play, stop, update, MAXG:SNDMAX, info:()=>({ctx:ctx?ctx.state:null, playing:on, freq:on?f0:null, gain:on?g0:null, made, live, owner}) };
+})();
+/* Light lab. type "light": shine a flashlight at a material (transparent / translucent / opaque) and see how much light passes and how dark
+   and sharp the shadow is; a brightness slider sets the amplitude of the light wave drawn above (Reader: higher amplitude = brighter). Exposes window.LTLAB. */
+function lightLab(C){
+  const NS='http://www.w3.org/2000/svg', Wd=800, Ht=320, says=C.says||[];
+  const MAT={transparent:{pass:1, shade:0, blur:0, fill:'#e3f2fb'}, translucent:{pass:.4, shade:.35, blur:6, fill:'#f2e6c9'}, opaque:{pass:0, shade:.9, blur:0, fill:'#8a6a44'}};
+  const st={mat:'transparent', bright:60};
+  const amp=()=>8+st.bright/100*52, beam=()=>.15+st.bright/100*.6;
+  const box=el('div','box lab lt'); box.id='lab';
+  box.innerHTML='<h3>'+(C.title||'Light lab')+'</h3><p class="hint">'+(C.intro||'')+'</p>'
+    +'<div class="modes" role="group" aria-label="Material"><button type="button" class="tap on" data-m="transparent" aria-pressed="true">Transparent</button><button type="button" class="tap" data-m="translucent" aria-pressed="false">Translucent</button><button type="button" class="tap" data-m="opaque" aria-pressed="false">Opaque</button></div>'
+    +'<svg class="labsvg" viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="A flashlight shining at a material"></svg>'
+    +'<div class="controls"><label>Brightness<input type="range" id="lt-bright" min="0" max="100" value="60"></label></div>'
+    +'<div class="labsay" id="lab-say" aria-live="polite"></div>'
+    +(C.tasks&&C.tasks.length?'<ul class="tasks">'+C.tasks.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
+  const svg=box.querySelector('svg'), $b=q=>box.querySelector(q);
+  const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; };
+  function draw(){ svg.innerHTML=''; const m=MAT[st.mat], A=amp(), b=beam();
+    svg.appendChild(mk('rect',{x:0,y:0,width:Wd,height:Ht,class:'ltbg'}));
+    let d=''; for(let x=40;x<=360;x+=4) d+=(x>40?'L':'M')+x+','+(70-A*Math.sin(2*Math.PI*(x-40)/80)).toFixed(1);       // the light wave: 4 crests, height = brightness
+    svg.appendChild(mk('path',{d:d,class:'ltwave'}));
+    svg.appendChild(mk('rect',{x:20,y:196,width:70,height:44,rx:8,class:'ltlamp'}));
+    svg.appendChild(mk('path',{d:'M90,200 L360,150 L360,290 L90,236Z',class:'ltbeam','fill-opacity':b.toFixed(3)}));
+    svg.appendChild(mk('rect',{x:360,y:140,width:30,height:160,fill:m.fill,class:'ltmat'}));
+    if(m.pass>0) svg.appendChild(mk('path',{d:'M390,150 L700,110 L700,330 L390,290Z',class:'ltbeam','fill-opacity':(b*m.pass).toFixed(3)}));
+    svg.appendChild(mk('rect',{x:700,y:40,width:40,height:270,class:'ltwall'}));
+    if(m.shade>0){ const sh=mk('rect',{x:700,y:150,width:40,height:140,class:'ltshadow','fill-opacity':m.shade.toFixed(2)}); if(m.blur) sh.setAttribute('filter','url(#ltblur)'); svg.appendChild(sh); }
+    const defs=mk('defs',{}); const fl=mk('filter',{id:'ltblur',x:'-50%',y:'-50%',width:'200%',height:'200%'}); fl.appendChild(mk('feGaussianBlur',{stdDeviation:String(m.blur||0)})); defs.appendChild(fl); svg.appendChild(defs);
+    svg.appendChild(mk('text',{x:375,y:128,class:'lbl','text-anchor':'middle'},st.mat));
+    svg.setAttribute('data-material',st.mat); svg.setAttribute('data-pass',String(m.pass)); svg.setAttribute('data-shadow',String(m.shade)); svg.setAttribute('data-blur',String(m.blur));
+    svg.setAttribute('data-amp',String(Math.round(A))); svg.setAttribute('data-beam',b.toFixed(3));
+    svg.setAttribute('aria-label','A flashlight shining at a '+st.mat+' material'+(m.pass===1?': all the light passes through':m.pass>0?': some light passes and the shadow is slight':': no light passes and the shadow is sharp')); }
+  function say(){ const w=id=>says.find(s=>s.when===id), out=[]; if(w(st.mat)) out.push(w(st.mat)); if(st.bright>=70&&w('bright')) out.push(w('bright')); if(st.bright<=30&&w('dim')) out.push(w('dim'));
+    $b('#lab-say').innerHTML=out.map(s=>'<p>'+s.text+' <span class="pg">(p. '+s.pg+')</span></p>').join('');
+    $b('#lab-say').setAttribute('data-says',out.map(s=>s.when).join(',')); }
+  function setMat(m){ st.mat=m; box.querySelectorAll('.modes button').forEach(b=>{ const on=b.dataset.m===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); draw(); say(); }
+  box.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMat(b.dataset.m));
+  $b('#lt-bright').oninput=e=>{ st.bright=+e.target.value; draw(); say(); };
+  window.LTLAB={ state:st, setMat, set(o){ Object.assign(st,o); $b('#lt-bright').value=st.bright; draw(); say(); } };
+  draw(); say(); return box;
+}
+/* A wave line in the style of the Reader's figures: n crests across the box, height h (0-1 of the half box). */
+function waveLineSVG(n,h,label){ const Wd=240, Ht=90, mid=45, A=6+h*36; let d=''; for(let x=0;x<=Wd;x+=3) d+=(x?'L':'M')+x+','+(mid-A*Math.sin(2*Math.PI*n*x/Wd)).toFixed(1);
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'); svg.setAttribute('class','sndopt'); svg.setAttribute('viewBox','0 0 '+Wd+' '+Ht); svg.setAttribute('role','img'); svg.setAttribute('aria-label',label);
+  const rect=document.createElementNS(ns,'rect'); for(const [key,value] of Object.entries({x:1,y:1,width:Wd-2,height:Ht-2,rx:4,class:'sndbox'})) rect.setAttribute(key,value);
+  const line=document.createElementNS(ns,'path'); line.setAttribute('d',d); line.setAttribute('class','sndline'); svg.append(rect,line); return svg; }
+/* Sound lab. type "sound": a pitch slider (crests per box = frequency) and a loudness slider (wave height), drawn as the Reader's wave line;
+   "Play the sound" plays exactly what is drawn (frequency = crests x 100 Hz). Exposes window.SNDLAB for the tests. */
+function soundLab(C){
+  const NS='http://www.w3.org/2000/svg', Wd=800, Ht=320, MID=160, says=C.says||[];
+  const st={vol:30, pitch:50};
+  const crests=()=>2+Math.round(st.pitch/100*6), freq=()=>crests()*100, amp=()=>14+st.vol/100*120, gainOf=()=>0.01+st.vol/100*(SND.MAXG-0.01);
+  const box=el('div','box lab snd'); box.id='lab';
+  box.innerHTML='<h3>'+(C.title||'Sound lab')+'</h3><p class="hint">'+(C.intro||'')+'</p>'
+    +'<svg class="labsvg" viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="A wave line for a sound that you can change"></svg>'
+    +'<div class="controls"><label>Loudness (volume)<input type="range" id="snd-vol" min="0" max="100" value="30"></label>'
+    +'<label>Pitch<input type="range" id="snd-pitch" min="0" max="100" value="50"></label></div>'
+    +'<div class="sndbtns"><button type="button" class="tap" id="snd-play">Play the sound</button><button type="button" class="tap" id="snd-stop">Stop</button></div>'
+    +'<p class="note">Turn your sound on. It starts quiet and stops by itself.</p>'
+    +'<div class="labsay" id="lab-say" aria-live="polite"></div>'
+    +(C.tasks&&C.tasks.length?'<ul class="tasks">'+C.tasks.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
+  const svg=box.querySelector('svg'), $b=q=>box.querySelector(q);
+  const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; };
+  function draw(){ svg.innerHTML=''; const n=crests(), A=amp(); let d='';
+    for(let x=0;x<=Wd;x+=4) d+=(x?'L':'M')+x+','+(MID-A*Math.sin(2*Math.PI*n*x/Wd)).toFixed(1);
+    svg.appendChild(mk('rect',{x:0,y:0,width:Wd,height:Ht,class:'sndbg'}));
+    svg.appendChild(mk('line',{x1:0,y1:MID,x2:Wd,y2:MID,class:'guide'}));
+    svg.appendChild(mk('path',{d:d,class:'sndline big'}));
+    svg.setAttribute('data-crests',String(n)); svg.setAttribute('data-freq',String(freq())); svg.setAttribute('data-height',String(Math.round(2*A))); svg.setAttribute('data-gain',gainOf().toFixed(4));
+    svg.setAttribute('aria-label','A wave line with '+n+' crests'+(st.vol>=70?', tall: a loud sound':st.vol<=30?', low: a quiet sound':'')); }
+  function say(){ const w=id=>says.find(s=>s.when===id), out=[];
+    if(st.vol>=70&&w('loud')) out.push(w('loud')); if(st.vol<=30&&w('quiet')) out.push(w('quiet'));
+    if(crests()>=7&&w('pitch-high')) out.push(w('pitch-high')); if(crests()<=3&&w('pitch-low')) out.push(w('pitch-low'));
+    $b('#lab-say').innerHTML = out.length ? out.map(s=>'<p>'+s.text+' <span class="pg">(p. '+s.pg+')</span></p>').join('') : '<p>'+((C.prompts||{}).look||'')+'</p>';
+    $b('#lab-say').setAttribute('data-says', out.map(s=>s.when).join(',')); }
+  [['#snd-vol','vol'],['#snd-pitch','pitch']].forEach(([q,k2])=>{ $b(q).oninput=e=>{ st[k2]=+e.target.value; draw(); say(); SND.update(freq(),gainOf(),'lab:'); }; });
+  $b('#snd-play').onclick=()=>SND.play(freq(),gainOf(),2.5,'lab:');
+  $b('#snd-stop').onclick=()=>SND.stop();
+  window.SNDLAB={ state:st, freq, gainOf, crests, set(o){ Object.assign(st,o); $b('#snd-vol').value=st.vol; $b('#snd-pitch').value=st.pitch; draw(); say(); } };
+  draw(); say(); return box;
+}
+function zoomButton(p){
+  const b=el('button','tap zoombtn','Enlarge this diagram'); b.type='button';
+  b.onclick=()=>{ const d=el('dialog','zoom'); d.setAttribute('aria-label','Enlarged diagram: '+p.alt);
+    d.innerHTML='<p class="zoomhint">Drag to look around. </p><div class="zoomscroll" tabindex="0" role="region" aria-label="Enlarged diagram, scrollable"></div><button type="button" class="tap zclose" style="margin-top:8px">Close</button>';
+    const image=new Image(); image.src=p.img; image.alt=p.alt; d.querySelector('.zoomscroll').appendChild(image);
+    const was=document.body.style.overflow; document.body.style.overflow='hidden';   // the page behind must not scroll while the diagram is open
+    d.querySelector('.zclose').onclick=()=>d.close(); d.addEventListener('close',()=>{ document.body.style.overflow=was; d.remove(); b.focus(); }); document.body.appendChild(d); d.showModal(); d.querySelector('.zclose').focus(); };
+  return b;
+}
+function addSectionEnd(sec){
+  if(L.lab && L.lab.sec===sec) main.appendChild(labBox(L.lab));
+  (L.tryIt||[]).filter(t=>t.sec===sec).forEach(t=>main.appendChild(tryItBox(t)));
+  addCheckpoint(sec);
+}
+
+/* header */
+$('#sub').textContent = 'Read the comic one panel at a time. Every fact comes from your '+READER+(L.meta&&L.meta.pages?', pages '+L.meta.pages:'')+'. Then test yourself at the end.';
+if(L.bq){ const b=$('#bigqhead'); b.innerHTML='<b>The Big Question</b>'+L.bq.question; b.hidden=false; }
+const NCORE = PANELS.filter(p=>p.core).length;
+if(NCORE){ const qr=el('div','quickrow'); qr.innerHTML='<button type="button" class="tap" id="quickbtn" aria-pressed="false">Short on time? Show only the '+NCORE+' key panels</button>'; $('#bigqhead').after(qr);
+  const setQ = on => { document.querySelectorAll('section.panel.peek').forEach(e=>e.classList.remove('peek')); document.body.classList.toggle('quick', on); const qb=$('#quickbtn'); qb.setAttribute('aria-pressed', String(on)); qb.textContent = on ? 'Showing the '+NCORE+' key panels. Show all '+PANELS.length+' panels' : 'Short on time? Show only the '+NCORE+' key panels'; LS.set('quick', on?'1':'0'); };
+  $('#quickbtn').onclick = () => setQ(!document.body.classList.contains('quick')); if(LS.get('quick')==='1') setQ(true);
+  const peek = () => { const id=location.hash.slice(1); if(!id||!document.body.classList.contains('quick')) return; const t=document.getElementById(id); if(t && t.matches('section.panel:not(.core)')){ t.classList.add('peek'); t.scrollIntoView(); } };   // a link to a panel the quick path hides (Big Question board, grown-up page) must still land on it
+  window.addEventListener('hashchange',peek); document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href^="#p"]'); if(a) setTimeout(peek,0); }); setTimeout(peek,0); }
+
+function mapSVG(key){
+  const m = MAPS[key]; if(!m) return null;
+  const ns='http://www.w3.org/2000/svg';
+  const s=document.createElementNS(ns,'svg'); s.setAttribute('class','mapov'); s.setAttribute('viewBox','0 0 160 90'); s.setAttribute('preserveAspectRatio','none'); s.setAttribute('aria-hidden','true');
+  m.pins.forEach(([n,x,y,t,cap])=>{ if(!x&&!y) return; const g=document.createElementNS(ns,'g'); g.setAttribute('class','pin'+(cap?' cap':'')); g.setAttribute('transform','translate('+x+','+y+')');
+    const c=document.createElementNS(ns,'circle'); c.setAttribute('r','2.3'); const tx=document.createElementNS(ns,'text'); tx.textContent=n; g.appendChild(c); g.appendChild(tx); s.appendChild(g); });
+  return s;
+}
+
+/* panels */
+let lastSec = null;
+PANELS.forEach((p,idx)=>{
+  p.n = p.n || idx+1;
+  if(p.sec && p.sec !== lastSec){ if(lastSec) addSectionEnd(lastSec); main.appendChild(el('h2','sect',SECTIONS[p.sec]||'')); lastSec = p.sec; }
+  const sec = el('section','panel'+(p.core?' core':'')); sec.id = 'p'+p.n;
+  sec.appendChild(el('div','phead','<span class="num">PANEL '+p.n+'</span><span>'+READER+' p. '+p.pg+'</span>'));
+  const fig = el('figure','art');
+  const img = new Image(); img.src = p.img; img.alt = p.alt; img.loading = p.n<=2?'eager':'lazy'; fig.appendChild(img);
+  const sv = p.map && mapSVG(p.map); if(sv) fig.appendChild(sv);
+  p.bubbles.forEach(b=>{
+    let side='bl', off=10;
+    if(b.sx!=null){ const rel=(b.sx-b.x)/b.w*100;
+      if(rel<=6){ side='bl'; off=6; } else if(rel>=94){ side='br'; off=6; }
+      else if(rel<=50){ side='bl'; off=Math.max(6,rel); } else { side='br'; off=Math.max(6,100-rel); } }
+    const d = el('div','bub '+(b.kind==='thought'?'thought ':'')+(b.notail?'notail':'tail-'+side), '<span class="who">'+b.who+(b.kind==='thought'?' thinks':'')+'</span>'+b.text);
+    d.style.left=b.x+'%'; d.style.top=b.y+'%'; d.style.width=b.w+'%'; d.style.setProperty('--tx',off+'%'); fig.appendChild(d);
+  });
+  sec.appendChild(fig);
+  sec.appendChild(el('div','narr',p.caption));
+  if(p.bubbles.length){ const sc = el('ol','script'); sc.setAttribute('aria-label','What the characters say');   /* no empty script strip on phones */
+  p.bubbles.forEach(b=> sc.appendChild(el('li',null,'<span class="who">'+b.who+(b.kind==='thought'?' thinks':' says')+'</span><br>'+b.text)));
+  sec.appendChild(sc); }
+  const m = p.map && MAPS[p.map];
+  if(m){ const ol=el('ol','legend'); ol.setAttribute('aria-label',m.title); const h=el('li'); h.appendChild(textEl('b',null,m.title)); h.style.listStyle='none'; h.style.marginLeft='-1.2em'; ol.appendChild(h); m.pins.forEach(([n,x,y,t])=>{ const li=textEl('li',null,t); li.value=n; ol.appendChild(li); }); sec.appendChild(ol); }
+  const body = el('div','body');
+  if(SCI && /\.svg$/.test(p.img)) body.appendChild(zoomButton(p));
+  if(p.book) body.appendChild(el('p','book','<span class="lab">What the book says</span>'+p.book));
+  if(p.vocab){ const c=el('div','chips'); p.vocab.forEach(k=>{ const v=VOCAB[k]; if(v) c.appendChild(el('span','chip','<b>'+v.w+'</b>: '+v.d)); }); body.appendChild(c); }
+  if(p.test) body.appendChild(el('div','star','<b class="lab">Remember for the test</b>'+p.test));
+  sec.appendChild(body);
+  main.appendChild(sec);
+  (L.asides||[]).filter(a=>a.after===p.n).forEach(a=>{ const b=el('div','box aside'); b.id='aside-'+a.id; b.innerHTML='<h3>'+a.title+'</h3>'+a.text; main.appendChild(b); });   // a short "what we know" note after a panel (reading units)
+});
+
+if(lastSec) addSectionEnd(lastSec);
+/* Big Question board (optional): the last panel */
+const BQ = L.bq ? L.bq.reasons : null;
+if(BQ){
+  const bn = PANELS.length + 1;
+  const sec = el('section','panel core'); sec.id='p'+bn;
+  sec.appendChild(el('div','phead','<span class="num">PANEL '+bn+'</span><span>'+(L.bq.boardTitle||'The Big Question')+'</span>'));
+  const board = el('div','board');
+  BQ.forEach(([t,d,n])=>{ const a=el('a',null,''); a.href='#p'+n; const i=new Image(); i.src=PANELS[n-1].img; i.alt=''; i.loading='lazy'; a.appendChild(i); a.appendChild(el('span',null,'<b>'+t+'</b>'+d)); board.appendChild(a); });
+  sec.appendChild(board);
+  if(L.bq.summary) sec.appendChild(el('div','narr',L.bq.summary));
+  main.appendChild(sec);
+}
+
+/* Study section: every box is optional; numbering follows what exists */
+let k = 0, hasStudy = false;
+function startStudy(){ if(!hasStudy){ hasStudy = true; main.appendChild(el('h2','sect','Study and practice')).id='study';
+  if(GAM){ const sp=el('div','box shortpath'); sp.innerHTML='<b>Short on time?</b> Read the comic, do the quick checks, then Boss quiz round 1 and one game.<br><b>Want the badge?</b> Answer all the quiz questions'+(FLI.length?', Fact or Fib and the fill-in blanks':' and Fact or Fib')+'. Games add bonus stars. '+(L.qa?'Your written answers and ':'')+'Think deep '+(L.qa?'are':'is')+' for thinking and '+(L.qa?'have':'has')+' no score.'; main.appendChild(sp); } } }
+if(BQ){
+  startStudy();
+  const bq = el('div','box'); bq.id='bigq';
+  bq.innerHTML = '<h3>'+(++k)+'. The Big Question</h3><p class="hint">Write your own answer first, in complete sentences. Then check it against the '+numWord(BQ.length)+' reasons.</p><textarea class="ans" aria-label="Your answer to the Big Question"></textarea><p style="margin:10px 0 0"><button type="button" id="bqbtn"'+(SCI?' class="tap"':'')+'>Show the '+numWord(BQ.length)+' reasons</button></p><div id="bqans" hidden></div>';
+  bq.querySelector('textarea').placeholder=L.bq.placeholder||'';
+  main.appendChild(bq);
+  $('#bqbtn').onclick = ()=>{ const a=$('#bqans'); a.hidden=!a.hidden; if(!a.hidden){ const ol=el('ol'); ol.style.margin='12px 0 0'; BQ.forEach(b=>{ const li=el('li',null,'<b>'+b[0]+'.</b> '+b[1]+' ('); const link=textEl('a',null,'panel '+b[2]); link.href='#p'+b[2]; li.append(link,document.createTextNode(')')); ol.appendChild(li); }); a.replaceChildren(ol); } };
+}
+if(L.tf && L.tf.mode==='fib' && TFI.length){
+  startStudy(); const fb2=el('div','box'); fb2.id='tf'; fb2.innerHTML='<h3>'+(++k)+'. '+(L.tf.title||'Fact or Fib')+'</h3><p class="hint">'+(L.tf.intro||'Is it a fact or a fib? Decide, and the book will tell you.')+'</p>';
+  TFI.forEach((it,i)=>fb2.appendChild(itemView(it,i+1))); main.appendChild(fb2);
+}
+if(TRI.length){
+  startStudy(); const tb=el('div','box traps'); tb.id='traps'; tb.innerHTML='<h3>'+(++k)+'. '+(L.trapsTitle||'Wait, is that true?')+'</h3><p class="hint">Some ideas sound right but are not. Decide, and the book will tell you.</p>';
+  TRI.forEach((it,i)=>tb.appendChild(itemView(it,i+1))); main.appendChild(tb);
+}
+if(L.tf && L.tf.mode!=='fib' && L.tf.items && L.tf.items.length){
+  startStudy(); const TF = L.tf.items;
+  const tfb = el('div','box'); tfb.id='tf'; tfb.innerHTML='<h3>'+(++k)+'. '+L.tf.title+'</h3><p class="hint">'+(L.tf.intro||'Decide if each statement is true or false.')+'</p>';
+  let tfScore=0, tfDone=0;
+  const tfs = el('div','score','Score: 0 of '+TF.length);
+  TF.forEach(([s,a,why],i)=>{
+    const w=el('div','tf'); w.appendChild(el('p',null,'<b>'+(i+1)+'.</b> '+s));
+    const row=el('div','row'); const bt=el('button',null,'True'), bf=el('button',null,'False'); row.appendChild(bt); row.appendChild(bf); w.appendChild(row);
+    const fb=el('div','fb'); fb.hidden=true; w.appendChild(fb);
+    [[bt,true],[bf,false]].forEach(([b,v])=>b.onclick=()=>{ if(!fb.hidden) return; const ok=(v===a); tfDone++; if(ok) tfScore++; b.classList.add('on'); fb.hidden=false; fb.className='fb '+(ok?'ok':'no'); fb.innerHTML='<b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+why; tfs.textContent='Score: '+tfScore+' of '+TF.length+(tfDone===TF.length?'. All done!':''); });
+    tfb.appendChild(w);
+  }); tfb.appendChild(tfs); main.appendChild(tfb);
+}
+if(L.mc && L.mc.mode==='boss' && MCI.length){
+  startStudy(); const bx=el('div','box rounds'); bx.id='quiz'; bx.innerHTML='<h3>'+(++k)+'. '+(L.mc.title||'Boss quiz')+'</h3><p class="hint">'+(L.mc.intro||'')+' Rounds of five. Wrong answers are fine: look back and try again.</p>';
+  const per=5, nR=Math.ceil(MCI.length/per);
+  for(let r=0;r<nR;r++){ const rd=el('div','round'); rd.id='round-'+(r+1); rd.innerHTML='<h4 style="margin:14px 0 4px;color:var(--red)">Round '+(r+1)+' of '+nR+'</h4>'; if(r>0) rd.hidden=true;
+    MCI.slice(r*per,(r+1)*per).forEach((it,i)=>rd.appendChild(itemView(it,r*per+i+1))); bx.appendChild(rd);
+    if(r<nR-1){ const nb=el('button','tap','Start round '+(r+2)); nb.type='button'; nb.id='next-'+(r+1); nb.onclick=()=>{ $('#round-'+(r+2)).hidden=false; nb.hidden=true; }; rd.appendChild(nb); } }
+  let upTo=0; for(let r=0;r<nR;r++){ if(MCI.slice(r*per,(r+1)*per).some(it=>{ const x=rec(it.id); return x.done||x.att>0||x.re; })) upTo=r; }
+  if(upTo<nR-1 && MCI.slice(upTo*per,(upTo+1)*per).every(it=>rec(it.id).done)) upTo++;           // a finished round opens the next one
+  for(let r=1;r<=upTo;r++){ const rdn=bx.querySelector('#round-'+(r+1)); if(rdn) rdn.hidden=false; const nb2=bx.querySelector('#next-'+r); if(nb2) nb2.hidden=true; }
+  main.appendChild(bx);
+}
+if(L.mc && L.mc.mode!=='boss' && L.mc.items && L.mc.items.length){
+  startStudy(); const MC = L.mc.items; const LET = 'abcdefgh';
+  const mcb = el('div','box'); mcb.id='quiz'; mcb.innerHTML='<h3>'+(++k)+'. Quiz</h3><p class="hint">'+(L.mc.intro||'')+'</p>';
+  let mcScore=0, mcDone=0; const mcs=el('div','score','Score: 0 of '+MC.length);
+  const finish = (ok, fb, q, multi) => { mcDone++; if(ok) mcScore++; fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+    const ans = multi ? q.a.map(x=>LET[x]).join(' and ') : LET[q.a];
+    fb.innerHTML='<b>'+(ok?'Correct. ':'Not quite. The '+(multi?'answers are ':'answer is ')+ans+'. ')+'</b>'+q.why; mcs.textContent='Score: '+mcScore+' of '+MC.length+(mcDone===MC.length?'. All done!':''); };
+  MC.forEach((q,i)=>{
+    const multi = Array.isArray(q.a);                       // "choose all that apply": a is a list of option indexes
+    const w=el('div','q'); w.appendChild(el('h4',null,(i+1)+'. '+q.q+(multi?' <i style="font-weight:400;color:var(--muted)">(Choose all that apply.)</i>':'')+(q.src==='Unit test'?' <span style="font:600 11px system-ui;letter-spacing:.1em;color:var(--gold-text)">UNIT TEST</span>':'')));
+    const o=el('div','opts'); const fb=el('div','fb'); fb.hidden=true;
+    if(!multi){
+      q.o.forEach((t,j)=>{ const b=el('button',null,LET[j]+') '+t); b.onclick=()=>{ if(!fb.hidden) return; b.classList.add('on'); finish(j===q.a, fb, q, false); }; o.appendChild(b); });
+      w.appendChild(o); w.appendChild(fb);
+    } else {
+      const sel=new Set();
+      q.o.forEach((t,j)=>{ const b=el('button',null,LET[j]+') '+t); b.setAttribute('aria-pressed','false'); b.onclick=()=>{ if(!fb.hidden) return; if(sel.has(j)){ sel.delete(j); b.classList.remove('on'); b.setAttribute('aria-pressed','false'); } else { sel.add(j); b.classList.add('on'); b.setAttribute('aria-pressed','true'); } }; o.appendChild(b); });
+      const chk=el('button','chk','Check my answers'); chk.style.marginTop='10px';
+      chk.onclick=()=>{ if(!fb.hidden || !sel.size) return; const ans=new Set(q.a); finish(ans.size===sel.size && [...ans].every(x=>sel.has(x)), fb, q, true); };
+      w.appendChild(o); w.appendChild(chk); w.appendChild(fb);
+    }
+    mcb.appendChild(w);
+  }); mcb.appendChild(mcs); main.appendChild(mcb);
+}
+
+/* games: each from its own small list; every one optional */
+(function(){
+  const parts=[]; const add=(title,note,node)=>{ const s=el('div','gm-sec'); s.innerHTML='<h4>'+title+'</h4>'+(note?'<p class="note">'+note+'</p>':''); s.appendChild(node); parts.push(s); };
+  if(L.order && L.order.steps && L.order.steps.length>=3){ BONUS.push('order-1'); add(L.order.title||'Put it in order', L.order.prompt||'Tap the events in the order they happened.', orderView(L.order)); }
+  if(L.cards && L.cards.length>=3 && L.matchWords===true){ const pr=L.cards.filter(k=>VOCAB[k]).map(k=>[VOCAB[k].w,VOCAB[k].d]); BONUS.push('match-words'); add('Word match','Tap a word, then tap its meaning.',pairsView('match-words',pr,['Words','Meanings'])); }
+  if(L.cause && L.cause.length>=3){ BONUS.push('match-cause'); add('Cause and effect','Tap what happened, then tap what it led to.',pairsView('match-cause',L.cause.map(c=>[c.cause,c.effect]),['What happened','What it led to'])); }
+  if(L.comicSays && L.comicSays.panels && L.comicSays.panels.length){
+    const alias=L.comicSays.alias||{}, canon=w=>alias[w]||w; const bs=[];
+    L.comicSays.panels.forEach(x=>{ const [n,k2]=Array.isArray(x)?x:[x,0]; const b=PANELS[n-1].bubbles[k2]; if(b) bs.push({n,k:k2,who:canon(b.who),text:b.text}); });
+    const whos=[...new Set(bs.map(b=>b.who))]; const box=el('div');
+    bs.forEach(b=>{ const id='says-'+b.n+'-'+(b.k+1); BONUS.push(id); const others=shuffled(whos.filter(x=>x!==b.who),id).slice(0,3).map(x=>x[0]);
+      box.appendChild(itemView({id, q:'Who says this in our comic: &ldquo;'+b.text+'&rdquo;?', o:[b.who].concat(others), a:0, why:'In our comic, '+b.who+' says this (panel '+b.n+').'}, 0)); });
+    add('Who says it in our comic?','These words are from OUR comic. The real people in history may not have said them.',box);
+  }
+  if(L.matchSound && L.matchSound.items && L.matchSound.items.length){ const box=el('div');       // hear a sound, pick its wave line
+    L.matchSound.items.forEach(m=>{ BONUS.push(m.id); const lab=o=>'a wave line with '+o.n+' crests'+(o.vol>=70?', tall':o.vol<=30?', low':'');
+      const pb=el('button','tap sndplay','Play the mystery sound'); pb.type='button'; pb.onclick=()=>SND.play(m.sound.n*100, 0.01+m.sound.vol/100*(SND.MAXG-0.01), 2, 'game:'+m.id);
+      const w=el('div','sndq'); w.appendChild(pb);
+      w.appendChild(itemView({id:m.id, q:m.q, o:m.o.map(o=>waveLineSVG(o.n,o.vol/100,lab(o))), a:m.a, why:m.why+(m.pg?' (p. '+m.pg+')':'')},0)); box.appendChild(w); });
+    add(L.matchSound.title||'Match the sound', L.matchSound.intro||'Play the sound. Then pick the wave line that matches it.', box); }
+  if(L.bookQuotes && L.bookQuotes.length){ const box=el('div'); L.bookQuotes.forEach(bq=>{ BONUS.push(bq.id); const opts=bq.options.slice(); box.appendChild(itemView({id:bq.id, q:'Who said these words, according to the '+READER+'? &ldquo;'+bq.quote+'&rdquo;', o:opts, a:opts.indexOf(bq.who), why:'The '+READER+' (p. '+bq.pg+') tells us this was said by '+bq.who+'.'},0)); }); add('Real words from the book','These words are printed in the '+READER+'.',box); }
+  if(!parts.length) return;
+  startStudy(); const gb=el('div','box'); gb.id='games'; gb.innerHTML='<h3>'+(++k)+'. Games</h3><p class="hint">Bonus stars! You can play these in any order.</p>'; parts.forEach(p=>gb.appendChild(p)); main.appendChild(gb);
+})();
+if(L.cards && L.cards.length){
+  startStudy();
+  const vb = el('div','box'); vb.id='vocab'; vb.innerHTML='<h3>'+(++k)+'. Vocabulary cards</h3><p class="hint">Tap a card to flip it. Then write your own sentence for each word.</p>';
+  const cs = el('div','cards');
+  L.cards.forEach(key=>{
+    const v = VOCAB[key]; if(!v) return; const c=el('div','card'); c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label','Flip card: '+v.w);
+    c.innerHTML='<div class="in"><div class="f"><b>'+v.w+'</b></div><div class="b">'+v.d+(v.src?'<small class="vsrc">'+v.src+'</small>':'')+'</div></div>';
+    const flip=()=>c.classList.toggle('flip'); c.onclick=flip; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } }; cs.appendChild(c);
+  }); vb.appendChild(cs); main.appendChild(vb);
+}
+if(FBK.length){
+  startStudy(); const LET='abcdefgh';
+  const fx=el('div','box'); fx.id='fill'; fx.innerHTML='<h3>'+(++k)+'. '+(L.fill.title||'Fill in the blanks')+'</h3><p class="hint">'+(L.fill.intro||'Tap a word in the word bank, then tap the blank where it belongs. You can also tap the blank first.')+'</p>';
+  FBK.forEach(bk=>{
+    const mine=FLI.filter(x=>x.bank===bk), words=[...new Set(mine.map(x=>x.w).concat(bk.extra||[]))], order=shuffled(words,'bank:'+bk.id);
+    const wrap=el('div','fbank'); wrap.dataset.bank=bk.id; wrap.innerHTML=(bk.title?'<h4>'+bk.title+'</h4>':'')+(bk.note?'<p class="hint">'+bk.note+'</p>':'');
+    const row=el('div','bankrow'); row.setAttribute('role','group'); row.setAttribute('aria-label','Word bank');
+    let pickW=null, pickB=null; const wbtn={}, bbtn={};
+    order.forEach(([w])=>{ const b=el('button','tap bankw',w); b.type='button'; b.dataset.w=w; b.setAttribute('aria-pressed','false'); wbtn[w]=b; row.appendChild(b); });
+    wrap.appendChild(row); const ol=el('ol','fsents'); const fbOf={};
+    const clearSel=()=>{ pickW=null; pickB=null; Object.values(wbtn).forEach(b=>b.setAttribute('aria-pressed','false')); Object.values(bbtn).forEach(b=>b.classList.remove('sel')); };
+    const usedRefresh=()=>{ Object.entries(wbtn).forEach(([w,b])=>b.classList.toggle('used', mine.some(x=>x.w===w && locked(rec(x.id))))); };
+    const say=(it,ok,msg)=>{ const f=fbOf[it.id]; f.hidden=false; f.className='fb '+(ok?'ok':'no'); f.innerHTML=msg; };
+    const settle=it=>{ const ids=FLI.filter(x=>x.item===it).map(x=>x.id), left=ids.filter(id=>!locked(rec(id))).length;
+      if(!left) say(it,true,'<b>Correct. </b>'+(it.src==='tg'?'This sentence is from the Teacher&rsquo;s Guide'+(it.tgpg?' (p. '+it.tgpg+')':'')+'. The book uses the word on p. '+it.pg+'.':'These are the book&rsquo;s own words (p. '+it.pg+').'));
+      else if(left<ids.length) say(it,true,'<b>Correct. </b>One more blank in this sentence.'); else fbOf[it.id].hidden=true; };
+    const tryPlace=(x,w)=>{ if(locked(rec(x.id))) return; const it=x.item;
+      if(w===x.w){ win(x.id); clearSel(); usedRefresh(); settle(it); }
+      else { lost(x.id); clearSel(); say(it,false,'<b>Not quite. </b>'+(it.src==='book'?'&ldquo;'+w+'&rdquo; is not the word the book uses here. Read the whole sentence again and try another word.':'&ldquo;'+w+'&rdquo; does not fit there. Read the whole sentence again and try another word.')); bar(); } };
+    mine.forEach(x=>{ if(fbOf[x.item.id]) return; const it=x.item, li=el('li','fsent'); li.dataset.item=it.id;
+      const blanks=FLI.filter(y=>y.item===it), buttons=[], textNodes=[];
+      li.innerHTML=it.s; // Parse the allowed fragment once; underscores in attributes are ordinary attribute data.
+      const walker=document.createTreeWalker(li,NodeFilter.SHOW_TEXT); while(walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(node=>{ const parts=node.textContent.split(/_{3,}/); if(parts.length===1) return; const fragment=document.createDocumentFragment();
+        parts.forEach((text,i)=>{ fragment.appendChild(document.createTextNode(text)); if(i<parts.length-1){ const b=textEl('button','tap blank','______'); b.type='button'; buttons.push(b); fragment.appendChild(b); } }); node.replaceWith(fragment); });
+      if(buttons.length!==blanks.length) throw new Error('Fill-in '+it.id+': answer count must match blanks in text nodes');
+      const f=el('div','fb'); f.hidden=true; li.appendChild(f); fbOf[it.id]=f; ol.appendChild(li);
+      blanks.forEach((y,i)=>{ const b=buttons[i]; b.dataset.id=y.id; bbtn[y.id]=b;
+        b.onclick=()=>{ if(locked(rec(y.id))) return; if(pickW!==null) tryPlace(y,pickW); else { Object.values(bbtn).forEach(z=>z.classList.remove('sel')); pickB=y; b.classList.add('sel'); say(it,true,'Now tap a word in the word bank.'); } };
+        const apply=r=>{ if(locked(r)){ b.textContent=y.w; b.classList.add('ok','done'); b.classList.remove('sel'); b.disabled=true; b.setAttribute('aria-label','Blank '+(i+1)+': '+y.w+', correct'); }
+          else { b.textContent='______'; b.classList.remove('ok','done'); b.disabled=false; b.setAttribute('aria-label','Blank '+(i+1)+', empty'); clearSel(); if(!blanks.some(z=>locked(rec(z.id)))){ fbOf[it.id].hidden=true; fbOf[it.id].innerHTML=''; } } usedRefresh(); };
+        (VIEWS[y.id]=VIEWS[y.id]||[]).push(apply); apply(rec(y.id)); }); });
+    Object.entries(wbtn).forEach(([w,b])=>b.onclick=()=>{ if(pickB){ tryPlace(pickB,w); return; } const on=pickW!==w; clearSel(); if(on){ pickW=w; b.setAttribute('aria-pressed','true'); } });
+    mine.forEach(x=>{ if(locked(rec(x.id))) settle(x.item); });
+    wrap.appendChild(ol); fx.appendChild(wrap); });
+  main.appendChild(fx);
+}
+if(L.timeline && L.timeline.length){
+  startStudy();
+  const tl = el('div','box'); tl.id='timeline'; tl.innerHTML='<h3>'+(++k)+'. Timeline '+(L.timeline.length>1?'cards':'card')+'</h3>'+L.timeline.map((t,i)=>'<div class="tl"'+(i<L.timeline.length-1?' style="margin-bottom:10px"':'')+'><div class="yr">'+t.year+'</div><div>'+t.text+'</div></div>').join('');
+  main.appendChild(tl);
+}
+if(L.think){
+  startStudy(); const T = L.think;
+  const th = el('div','box'); th.id='think';
+  th.innerHTML='<h3>'+(++k)+'. Think about it</h3><p class="hint">'+(T.intro||('Use evidence from the '+READER+' in your answers.'))+'</p><p><b>'+T.prompt+'</b></p><textarea class="ans" aria-label="Your answer"></textarea><p style="margin-top:12px"><button type="button" id="thbtn"'+(SCI?' class="tap"':'')+'>Show clues from the book</button></p><div id="thans" hidden><ul style="margin:12px 0 0">'+T.clues.map(c=>'<li>'+c+'</li>').join('')+'</ul><p style="margin:8px 0 0;color:var(--muted)">'+(T.note||'')+'</p></div>'+(T.challenge?'<p style="margin-top:18px"><b>Challenge:</b> '+T.challenge+(T.hint?' <span style="color:var(--muted)">'+T.hint+'</span>':'')+'</p>':'');
+  main.appendChild(th); $('#thbtn').onclick=()=>{ const a=$('#thans'); a.hidden=!a.hidden; };
+}
+
+let SAVEFAIL=false;
+const save = (k,v) => { if(!GAM) return true; try{ localStorage.setItem(KEY+k,v); return localStorage.getItem(KEY+k)===v; }catch(e){ return false; } };
+const esc2 = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(L.qa && L.qa.items && L.qa.items.length){
+  startStudy(); const QA=L.qa.items;
+  const qb=el('div','box'); qb.id='qa'; qb.innerHTML='<h3>'+(++k)+'. '+(L.qa.title||'Answer in your own words')+'</h3><p class="hint">'+(L.qa.intro||'Write two or three sentences for each question, using facts from the book. Then press &ldquo;Check my answer&rdquo; and tick what you included. Your answers are saved on this computer.')+'</p><p class="savewarn" hidden>This computer could not save your answers. Copy them somewhere safe before you leave.</p>';
+  const one=q=>{ const c=el('div','qa'); c.dataset.id=q.id;
+    c.innerHTML='<h4>'+q.q+'</h4>'+(q.note?'<p class="hint">'+q.note+'</p>':'')+'<textarea class="ans" aria-label="Your answer" placeholder="Write your answer here."></textarea><div class="row2"><button type="button" class="tap qcheck">Check my answer</button></div><p class="qmsg" hidden>Write your answer first: at least one full sentence.</p>'
+      +'<div class="fb ok qmodel" hidden><b>'+(q.modelSrc==='sample'?'A sample answer (written for this page; answers will vary):':'A model answer (from the Teacher&rsquo;s Guide):')+'</b><p>'+q.model+'</p><b>Did you mention...?</b><ul class="qlook">'+q.look.map((x,i)=>'<li><label class="tap"><input type="checkbox" data-k="'+i+'"> '+x.point+' (p. '+x.pg+')</label></li>').join('')+'</ul><p class="qscore"></p></div>';
+    const ta=c.querySelector('textarea'), mod=c.querySelector('.qmodel'), msg=c.querySelector('.qmsg'), boxes=[...c.querySelectorAll('ul.qlook input')];
+    const warn=()=>{ if(!SAVEFAIL){ SAVEFAIL=true; qb.querySelector('.savewarn').hidden=false; } };
+    const score=()=>{ const n=boxes.filter(b=>b.checked).length; c.querySelector('.qscore').textContent='You ticked '+n+' of '+boxes.length+'.'+(n===boxes.length?' Excellent!':''); };
+    const sv=LS.get('qa-'+q.id); if(GAM&&sv) ta.value=sv; ta.oninput=()=>{ if(!save('qa-'+q.id, ta.value)) warn(); if(ta.value.trim()) msg.hidden=true; };
+    let ks=[]; try{ ks=JSON.parse(LS.get('qak-'+q.id)||'[]'); }catch(e){} boxes.forEach((b,i)=>{ b.checked=ks.includes(i); b.onchange=()=>{ if(!save('qak-'+q.id, JSON.stringify(boxes.map((x,j)=>x.checked?j:-1).filter(j=>j>=0)))) warn(); score(); }; });
+    const open=()=>{ mod.hidden=false; score(); };
+    if(LS.get('qar-'+q.id)==='1') open();
+    c.querySelector('.qcheck').onclick=()=>{ if(ta.value.trim().split(/\s+/).filter(Boolean).length<4){ msg.hidden=false; ta.focus(); return; } msg.hidden=true; if(!save('qar-'+q.id,'1')) warn(); open(); };
+    return c; };
+  QA.filter(q=>q.core).forEach(q=>qb.appendChild(one(q)));
+  const more=QA.filter(q=>!q.core); if(more.length){ const d=el('details','qmore'); d.innerHTML='<summary>More questions ('+more.length+')</summary>'; more.forEach(q=>d.appendChild(one(q))); qb.appendChild(d); }
+  main.appendChild(qb);
+}
+if(L.deep && L.deep.length){
+  startStudy(); const LV={why:'Explain why',compare:'Compare',whatif:'What if...',judge:'You be the judge'};
+  const db=el('div','box'); db.id='deep'; db.innerHTML='<h3>'+(++k)+'. Think deep</h3><p class="hint">No answer is graded here. Write it, or say it out loud to a grown-up. Then check what a strong answer includes.</p><p class="savewarn" hidden>This computer could not save your answers. Copy them somewhere safe before you leave.</p>';
+  L.deep.forEach(d=>{ const c=el('div','deep'); c.dataset.id=d.id;
+    c.innerHTML='<span class="lvl">'+(LV[d.level]||d.level)+'</span><h4>'+d.q+'</h4><b style="font:700 12px system-ui;letter-spacing:.1em;color:var(--blue)">FROM THE BOOK</b><ul class="prem">'+d.premises.map(p=>'<li>'+p.text+' (p. '+p.pg+')</li>').join('')+'</ul>'
+      +'<textarea class="ans" aria-label="Your answer"></textarea><div class="row2"><button type="button" class="tap starter">Use the starter</button><button type="button" class="tap strong">Show what a strong answer includes</button></div>'
+      +'<div class="fb ok strongbox" hidden><b>A strong answer includes:</b><ul style="margin:6px 0 0">'+d.look.map(x=>'<li>'+x.point+' (p. '+x.pg+')</li>').join('')+'</ul><p style="margin:8px 0 0;color:var(--muted)">More than one opinion can be a good one. What matters is that you use facts from the book.</p></div>'
+      +'<p style="margin:10px 0 0"><b>Talk about it:</b> '+d.talk+'</p>';
+    const ta=c.querySelector('textarea'); ta.placeholder=d.starter||''; const sv=LS.get('deep-'+d.id); if(GAM&&sv) ta.value=sv; ta.oninput=()=>{ if(!save('deep-'+d.id, ta.value)) db.querySelector('.savewarn').hidden=false; };
+    c.querySelector('.starter').onclick=()=>{ if(!ta.value.trim()){ ta.value=d.starter||''; ta.dispatchEvent(new Event('input')); } ta.focus(); };
+    c.querySelector('.strong').onclick=()=>{ const s=c.querySelector('.strongbox'); s.hidden=!s.hidden; };
+    db.appendChild(c); }); main.appendChild(db);
+}
+if(L.qa && L.qa.items && L.qa.items.length){        // the grown-up view: everything written on this page, beside the model answers (the grown-up page on another computer cannot read this browser's storage)
+  startStudy(); const gu=el('div','box'); gu.id='grownup';
+  gu.innerHTML='<h3>'+(++k)+'. For a grown-up</h3><p class="hint">See what was written on this page, next to the model answers. &ldquo;Start over&rdquo; clears stars, not written answers.</p><div class="row2"><button type="button" class="tap" id="gubtn" aria-expanded="false" aria-controls="guview">Show the written answers</button></div><div id="guview" hidden></div>';
+  main.appendChild(gu);
+  const draw=()=>{ const v=$('#guview'); let h='';
+    if(GAM){ const st=$('#starcount'); h+='<p><b>'+(st?st.querySelector('.long').textContent:'')+'.</b>'+(FLI.length?' Fill-in blanks right on the first try: '+FLI.filter(x=>rec(x.id).mastered).length+' of '+FLI.length+'.':'')+'</p>'; }
+    let none=0;
+    const now=(sel,k)=>{ const t=document.querySelector(sel+' textarea'); return ((t?t.value:LS.get(k))||'').trim(); };
+    L.qa.items.forEach(q=>{ const a=now('#qa .qa[data-id="'+q.id+'"]','qa-'+q.id); if(!a){ none++; return; } let ks=[]; try{ ks=JSON.parse(LS.get('qak-'+q.id)||'[]'); }catch(e){}
+      h+='<h4>'+q.q+'</h4><div class="her">'+esc2(a)+'</div><div class="mod"><b>Model:</b> '+q.model+'</div><p>'+(LS.get('qar-'+q.id)==='1'?'Checked: ticked '+ks.length+' of '+q.look.length+'.':'Not checked against the model yet.')+'</p>'; });
+    (L.deep||[]).forEach(d=>{ const a=now('#deep .deep[data-id="'+d.id+'"]','deep-'+d.id); if(a) h+='<h4>Think deep: '+d.q+'</h4><div class="her">'+esc2(a)+'</div>'; });
+    if(none) h+='<p>Not answered yet: '+none+' of '+L.qa.items.length+' questions.</p>';
+    h+='<div class="row2"><button type="button" class="tap" id="guclear">Clear the written answers</button></div>'; v.innerHTML=h;
+    const cb=$('#guclear'); cb.onclick=()=>{ if(!cb.dataset.sure){ cb.dataset.sure='1'; cb.textContent='Sure? This deletes them. Click again'; return; }
+      L.qa.items.forEach(q=>['qa-','qar-','qak-'].forEach(p=>LS.del(p+q.id))); document.querySelectorAll('#qa .qa').forEach(c=>{ c.querySelector('textarea').value=''; c.querySelector('.qmodel').hidden=true; c.querySelectorAll('ul.qlook input').forEach(b=>b.checked=false); }); (L.deep||[]).forEach(d=>LS.del('deep-'+d.id)); document.querySelectorAll('#deep .deep textarea').forEach(t=>t.value=''); draw(); }; };
+  $('#gubtn').onclick=()=>{ const v=$('#guview'), b=$('#gubtn'); v.hidden=!v.hidden; b.setAttribute('aria-expanded',String(!v.hidden)); b.textContent=v.hidden?'Show the written answers':'Hide the written answers'; if(!v.hidden) draw(); };
+}
+
+/* nav: a "you are here" line (section, panel x of N, stars) that opens a Contents sheet. No scrolling strip of numbers. */
+const NAV = $('nav.here'), HBTN = $('#here'), TOC = $('#toc');
+let SEEN = new Set(), COV = {}, armed = true; try{ SEEN = new Set(JSON.parse(LS.get('seen')||'[]')); }catch(e){}
+function clearSeen(){ SEEN.clear(); COV = {}; armed = false; LS.del('seen'); }      // armed: marks are not earned again until she next scrolls (the panel behind the sheet must not re-tick at once)                        // called by resetAll() and by the Contents "Clear reading marks" button
+(function(){
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const txt = h => { const d=document.createElement('div'); d.innerHTML=h||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); };
+  const snippet = h => { const w=txt(h).split(' '); return w.length>6 ? w.slice(0,6).join(' ').replace(/[,.;:–—-]+$/,'')+'…' : w.join(' '); };
+  const boxTitle = id => { const e=document.getElementById(id), h=e&&e.querySelector('h3'); return h ? h.textContent.replace(/^\d+\.\s*/,'') : ''; };
+  const vis = e => !!(e && e.getClientRects().length);
+  const quick = () => document.body.classList.contains('quick');
+  const PBY = {}; PANELS.forEach(p=>{ PBY[p.n]=p; });
+  const BQN = BQ ? PANELS.length+1 : 0, BQT = (L.bq && L.bq.boardTitle) || 'The Big Question';
+  const shownPanels = () => [...main.querySelectorAll(':scope > section.panel')].filter(vis);
+  const secOfBox = id => id.startsWith('cp-') ? id.slice(3) : id==='lab' ? (L.lab&&L.lab.sec)||'' : ((L.tryIt||[]).find(t=>'try-'+t.id===id)||{}).sec||'';
+  let here = {id:'', sec:''}, raf = 0;
+
+  function update(){
+    raf = 0;
+    const navH = NAV.getBoundingClientRect().height, nb = navH + 24, P = shownPanels();
+    document.documentElement.style.scrollPaddingTop = (navH+14)+'px';              // a link target lands just under the line, even when large text makes the line two rows tall
+    const T = [...main.querySelectorAll(':scope > section.panel, :scope > .box[id], :scope > h2#study'), $('#credits')].filter(vis);
+    let cur = T[0] || null; for(const t of T){ if(t.getBoundingClientRect().top <= nb) cur = t; else break; }      // above the first panel, the first panel is where she is: the line never repeats the title
+    if(T.length && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) cur = T[T.length-1];      // at the very bottom the last box (credits) is the one on screen
+    let marked = false, vh = innerHeight;
+    if(armed && !TOC.open) P.forEach(e=>{ const n=+e.id.slice(1); if(SEEN.has(n)) return;
+      const r=e.getBoundingClientRect(), c=COV[n]||(COV[n]=new Uint8Array(10)); let k=0;
+      for(let i=0;i<10;i++){ const mid=r.top+r.height*(i+.5)/10; if(mid>=nb && mid<=vh) c[i]=1; k+=c[i]; }          // a panel counts as read once half of it (in tenths) has been on screen, however tall it is
+      if(k>=5){ SEEN.add(n); marked = true; } });
+    if(marked) LS.set('seen', JSON.stringify([...SEEN]));
+    let sec = '', name = txt(document.querySelector('h1').innerHTML), num = '';
+    if(cur){
+      if(cur.matches('section.panel')){ const n=+cur.id.slice(1), p=PBY[n];
+        if(p){ sec = p.sec||''; name = txt(SECTIONS[sec]); } else name = txt(BQT);
+        num = (quick()?'Key panel ':'Panel ')+(P.indexOf(cur)+1)+' of '+P.length; }
+      else if(cur.id==='study') name = 'Study and practice';
+      else if(cur.id==='credits') name = 'Credits';
+      else { sec = secOfBox(cur.id); name = boxTitle(cur.id) || name; }
+    }
+    here = {id: cur ? cur.id : '', sec};
+    $('#hsec').innerHTML = (sec ? '<b class="hl">'+esc(sec)+'</b>' : '') + esc(name);
+    $('#hnum').innerHTML = num ? '<span class="long">'+esc(num)+'</span><span class="short" aria-hidden="true">'+esc(num.replace(/^\D+(\d+) of (\d+)$/,'$1/$2'))+'</span>' : '';
+    const sc = $('#starcount .long');
+    HBTN.setAttribute('aria-label', 'Contents. You are at '+(sec?'section '+sec+', ':'')+name+(num?', '+num:'')+'.'+(sc?' '+sc.textContent+'.':''));
+    const room = document.documentElement.scrollHeight - innerHeight;
+    $('#hrule').style.width = (room>0 ? Math.max(0,Math.min(1,scrollY/room))*100 : 0)+'%';
+  }
+  const schedule = () => { if(!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', () => { armed = true; schedule(); }, {passive:true}); addEventListener('resize', schedule); addEventListener('load', schedule); document.addEventListener('click', schedule);
+
+  /* ---- Contents sheet ---- */
+  let prevOverflow = null;
+  const lock = () => { if(prevOverflow===null){ prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; } };   // the page behind must not scroll while the sheet is open
+  const unlock = () => { if(prevOverflow!==null){ document.body.style.overflow = prevOverflow; prevOverflow = null; } };
+  const row = (href, n, t, cur, tick) => {
+    const li=el('li'), link=el('a'); link.href=href; if(cur) link.setAttribute('aria-current','location');
+    link.append(textEl('span','n',n),textEl('span','t',t));
+    if(tick){ const mark=textEl('span','tk','✓'); mark.setAttribute('aria-hidden','true'); link.append(mark,textEl('span','vh','finished')); }
+    li.appendChild(link); return li;
+  };
+  function renderToc(){
+    const quickOn = quick(), secs = [...new Set(PANELS.map(p=>p.sec||''))], firstSec = secs[0];
+    const hp = document.querySelector('.hdrlinks');
+    const top=el('div','top','<h2 id="toc-h">Contents</h2><button type="button" class="tap" id="toc-close">Close</button>');
+    if(hp){ const path=el('p','tpath'); hp.childNodes.forEach(node=>path.appendChild(node.cloneNode(true))); top.appendChild(path); } // keep the way up visible while the list scrolls
+    TOC.replaceChildren(top);
+    const sc = $('#starcount .long'), bd = $('#badge'); if(GAM && sc) TOC.appendChild(textEl('p','prog',sc.textContent+(bd?'. '+bd.textContent:'')));
+    const sections=el('ol'); TOC.appendChild(sections);
+    secs.forEach(s=>{
+      const ps = PANELS.filter(p=>(p.sec||'')===s && vis(document.getElementById('p'+p.n)));
+      const items = MCI.concat(TFI).filter(x=>x.sec===s), hasCp = items.length && document.getElementById('cp-'+s), hasLab = L.lab && L.lab.sec===s && $('#lab'), tries = (L.tryIt||[]).filter(t=>t.sec===s);
+      if(!ps.length && !hasCp && !hasLab && !tries.length) return;
+      const open = here.id ? here.sec===s : s===firstSec, isHere = here.sec===s && !!here.id;
+      const range = !ps.length ? '' : quickOn ? ps.length+(ps.length===1?' key panel':' key panels') : (ps[0].n===ps[ps.length-1].n ? ps[0].n : ps[0].n+'–'+ps[ps.length-1].n);
+      const read = ps.length>0 && ps.every(p=>SEEN.has(p.n));
+      const group=el('li','tgrp'), toggle=el('button','tsec'); toggle.type='button'; toggle.setAttribute('aria-expanded',String(open)); toggle.setAttribute('aria-controls','tp-'+s); if(isHere) toggle.setAttribute('aria-current','location');
+      toggle.append(textEl('span','tsl',s),textEl('span','tn',txt(SECTIONS[s])),textEl('span','tr',range),el('span','tk',read?'✓<span class="vh">all read</span>':''));
+      const panels=el('ul','tpan'); panels.id='tp-'+s; panels.hidden=!open; group.append(toggle,panels); sections.appendChild(group);
+      ps.forEach(p=>panels.appendChild(row('#p'+p.n,p.n,snippet(p.caption),here.id==='p'+p.n)));
+      if(hasLab) panels.appendChild(row('#lab','Lab',boxTitle('lab'),here.id==='lab'));
+      tries.forEach(t=>panels.appendChild(row('#try-'+t.id,'Try it',t.title,here.id==='try-'+t.id)));
+      if(hasCp) panels.appendChild(row('#cp-'+s,'Check',items.length+' quick questions',here.id==='cp-'+s,items.every(it=>rec(it.id).done)));
+    });
+    if(BQN){ const group=el('li','tgrp'), panels=el('ul','tpan'); panels.appendChild(row('#p'+BQN,BQN,txt(BQT),here.id==='p'+BQN)); group.appendChild(panels); sections.appendChild(group); }
+    const foot = [['lab',L.lab&&boxTitle('lab')], ['study','Study and practice'], ['traps',boxTitle('traps')], ['quiz',boxTitle('quiz')], ['vocab',boxTitle('vocab')], ['games',boxTitle('games')], ['fill',boxTitle('fill')], ['qa',boxTitle('qa')], ['deep',boxTitle('deep')], ['grownup',boxTitle('grownup')], ['credits','Credits and license']].filter(([id])=>document.getElementById(id));
+    const links=el('ul'); foot.forEach(([id,t])=>links.appendChild(row('#'+id,'',t,here.id===id)));
+    TOC.append(textEl('p','tlab','On this page'),links);
+    if(!GAM) TOC.appendChild(el('p','ttools','<button type="button" class="tap" id="toc-clear">Clear reading marks</button>'));
+    TOC.querySelectorAll('.tsec').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',String(o)); document.getElementById(b.getAttribute('aria-controls')).hidden = !o; });
+    TOC.querySelector('#toc-close').onclick = () => TOC.close();
+    const cl = TOC.querySelector('#toc-clear'); if(cl) cl.onclick = () => { clearSeen(); renderToc(); TOC.querySelector('#toc-clear').focus(); };
+    TOC.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{ const t=document.getElementById(a.getAttribute('href').slice(1)); unlock(); TOC.close();
+      if(t) setTimeout(()=>{ t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); },0); });             // the link scrolls; focus follows so a keyboard reader lands on the panel
+  }
+  HBTN.onclick = () => { update(); renderToc(); lock(); HBTN.focus({preventScroll:true}); TOC.showModal(); HBTN.setAttribute('aria-expanded','true');
+    const c = TOC.querySelector('a[aria-current]'); if(c){ const r=c.getBoundingClientRect(), d=TOC.getBoundingClientRect(); TOC.scrollTop += r.top-d.top-d.height/2+r.height/2; }   // scroll the sheet only: scrollIntoView would move the page behind it too
+    TOC.querySelector('#toc-close').focus({preventScroll:true}); };
+  TOC.addEventListener('close', () => { if(TOC.open) return; unlock(); HBTN.setAttribute('aria-expanded','false'); TOC.innerHTML = ''; schedule(); });      // 'close' arrives a moment after closing: if the sheet was already reopened, leave it alone
+  TOC.addEventListener('click', e => { if(e.target===TOC) TOC.close(); });                                           // a click on the dimmed page closes the sheet
+  schedule();
+})();
+bar();
+</script>
+</body>
+</html>

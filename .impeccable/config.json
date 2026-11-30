@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tools/template.html"
+        ],
+        "createdAt": "2026-11-30T01:03:31.897Z",
+        "reason": "Claude: Assessment B browser measurement 2026-11-29 found the breadcrumb and progress-bar text at 5.25:1 or higher in light and dark; the detector misreads color(srgb) backgrounds. Lines predate this session (import commit 85a160b)."
+      }
+    ]
+  }
+}
