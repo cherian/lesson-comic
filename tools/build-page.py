@@ -21,9 +21,10 @@ for p in L['panels']:
 word = U.get('sectionWord', 'Chapter'); unit_no = (', Unit %s' % U['unitNumber']) if U.get('unitNumber') else ''
 extra = L.get('meta', {}).get('creditExtra', '')
 credits = ('<b>Credits and license.</b> This comic follows <i>%s</i>, Grade %s%s, %s %d, from the %s series. %s '
-           'The comic is an adaptation. %s They are not the book\'s illustrations. '
+           'The comic is an adaptation. %s%s They are not the book\'s illustrations. '
            '%s%s.'
            % (html.escape(U['unit']), U['grade'], unit_no, word, n, html.escape(U['series']), U['license']['noticeHtml'] + ((' ' + U['license']['extraHtml']) if U['license'].get('extraHtml') else ''),
+              ('It may be used for noncommercial purposes only, and anyone who shares or builds on it must share it under the same or a similar license (ShareAlike). ' if 'by-nc-sa' in U['license'].get('url', '') else ''),
               ('The scenes are AI-generated illustrations, and the diagrams were drawn for this comic.' if U.get('subject') == 'science' else 'The pictures are AI-generated illustrations made for this comic.'),
               U.get('speechNote') or ('The characters\' speech is written for this comic to explain the book\'s facts and is not quoted from the book' if U.get('subject') == 'science' else 'Characters\' speech is written for this comic to explain the book\'s facts and is not quoted from historical sources'), extra))
 school = os.path.dirname(os.path.dirname(os.path.dirname(unit_dir)))

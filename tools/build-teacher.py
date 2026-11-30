@@ -51,7 +51,7 @@ if not chapters: sys.exit('no ready chapters (pass --include chNN to build a can
 word = U.get('sectionWord', 'Chapter')
 credits = (f'<b>Credits and license.</b> These quiz cards follow <i>{html.escape(U["unit"])}</i>, Grade {U["grade"]}, from the {html.escape(U["series"])} series. {U["license"]["noticeHtml"]}'
            f'{(" " + U["license"]["extraHtml"]) if U["license"].get("extraHtml") else ""} '
-           'This is an adaptation. '
+           + ('This is an adaptation for noncommercial use; anyone who shares or builds on it must share it under the same or a similar license (ShareAlike). ' if 'by-nc-sa' in U['license'].get('url', '') else 'This is an adaptation. ') +
            'Official Unit Assessment items are quoted from the Teacher Guide and marked as such.')
 data = dict(unit=ukey, title=U['unit'], word=word, chapters=chapters, cards=cards, probes=probes, home='../../../index.html', unitHref='index.html')
 tpl = open(os.path.join(here, 'teacher.template.html'), encoding='utf-8').read()
